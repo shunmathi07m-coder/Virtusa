@@ -1,0 +1,141 @@
+@baseUrl = http://localhost:8080
+@disputeId = 42
+@referenceNo = DSP-2026-0042
+@csrfHeaderName = X-CSRF-TOKEN
+@csrfToken = paste-token-from-csrf-response
+
+### Get a CSRF token, then copy its token value into @csrfToken
+GET {{baseUrl}}/api/auth/csrf
+Accept: application/json
+
+### Log in; the REST client should retain the returned session cookie
+POST {{baseUrl}}/api/auth/login
+Accept: application/json
+Content-Type: application/json
+{{csrfHeaderName}}: {{csrfToken}}
+
+{
+  "email": "jordan@example.test",
+  "password": "Example123"
+}
+
+### Check the current authenticated customer
+GET {{baseUrl}}/api/auth/session
+Accept: application/json
+
+### Create dispute - expected 201 Created for a CUSTOMER session
+POST {{baseUrl}}/api/disputes
+Accept: application/json, application/problem+json
+Content-Type: application/json
+{{csrfHeaderName}}: {{csrfToken}}
+
+{
+  "referenceNo": "{{referenceNo}}",
+  "transactionId": "TXN-8492751",
+  "amount": 128.75,
+  "reason": "The cardholder does not recognize this transaction."
+}
+
+### Create duplicate reference - expected 409 Conflict if the reference already exists
+POST {{baseUrl}}/api/disputes
+Accept: application/json, application/problem+json
+Content-Type: application/json
+{{csrfHeaderName}}: {{csrfToken}}
+
+{
+  "referenceNo": "{{referenceNo}}",
+  "transactionId": "TXN-8492751",
+  "amount": 128.75,
+  "reason": "The cardholder does not recognize this transaction."
+}
+
+### Create invalid dispute - expected 400 Bad Request
+POST {{baseUrl}}/api/disputes
+Accept: application/json, application/problem+json
+Content-Type: application/json
+{{csrfHeaderName}}: {{csrfToken}}
+
+{
+  "referenceNo": "DSP-2026-0043",
+  "transactionId": "",
+  "amount": 0,
+  "reason": ""
+}
+
+### List disputes - expected 200 OK
+GET {{baseUrl}}/api/disputes
+Accept: application/json, application/problem+json
+
+### Get dispute by ID - expected 200 OK, or 404 if absent
+GET {{baseUrl}}/api/disputes/{{disputeId}}
+Accept: application/json, application/problem+json
+
+### Invalid path ID - expected 400 Bad Request
+GET {{baseUrl}}/api/disputes/not-a-number
+Accept: application/json, application/problem+json
+
+### Update status with PUT - expected 200 OK
+PUT {{baseUrl}}/api/disputes/{{disputeId}}/status
+Accept: application/json, application/problem+json
+Content-Type: application/json
+{{csrfHeaderName}}: {{csrfToken}}
+
+{
+  "status": "UNDER_REVIEW"
+}
+
+### Update status with PATCH - expected 200 OK
+PATCH {{baseUrl}}/api/disputes/{{disputeId}}/status
+Accept: application/json, application/problem+json
+Content-Type: application/json
+{{csrfHeaderName}}: {{csrfToken}}
+
+{
+  "status": "RESOLVED"
+}
+
+### Invalid status - expected 400 Bad Request
+PUT {{baseUrl}}/api/disputes/{{disputeId}}/status
+Accept: application/json, application/problem+json
+Content-Type: application/json
+{{csrfHeaderName}}: {{csrfToken}}
+
+{
+  "status": "IN_PROGRESS"
+}
+
+### Null status - expected 400 Bad Request
+PATCH {{baseUrl}}/api/disputes/{{disputeId}}/status
+Accept: application/json, application/problem+json
+Content-Type: application/json
+{{csrfHeaderName}}: {{csrfToken}}
+
+{
+  "status": null
+}
+
+### Find by reference number in path - expected 200 OK, or 404 if absent
+GET {{baseUrl}}/api/disputes/reference/{{referenceNo}}
+Accept: application/json, application/problem+json
+
+### Find by reference number in query - expected 200 OK, or 404 if absent
+GET {{baseUrl}}/api/disputes/search?referenceNo={{referenceNo}}
+Accept: application/json, application/problem+json
+
+### Missing required search query parameter - expected 400 Bad Request
+GET {{baseUrl}}/api/disputes/search
+Accept: application/json, application/problem+json
+
+### Unknown reference number - expected 404 Not Found
+GET {{baseUrl}}/api/disputes/reference/DOES-NOT-EXIST
+Accept: application/json, application/problem+json
+
+### Delete dispute - expected 204 No Content, or 404 if absent
+DELETE {{baseUrl}}/api/disputes/{{disputeId}}
+Accept: application/json, application/problem+json
+{{csrfHeaderName}}: {{csrfToken}}
+
+### Delete unknown dispute - expected 404 Not Found
+DELETE {{baseUrl}}/api/disputes/999999
+Accept: application/json, application/problem+json
+{{csrfHeaderName}}: {{csrfToken}}

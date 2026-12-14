@@ -1,0 +1,7 @@
+ALTER TABLE public.disputes
+    ALTER COLUMN reference_no TYPE VARCHAR(64),
+    ALTER COLUMN customer_name TYPE VARCHAR(255),
+    ALTER COLUMN transaction_id TYPE VARCHAR(128),
+    ALTER COLUMN amount TYPE NUMERIC(19, 2),
+    ALTER COLUMN reason TYPE VARCHAR(2000),
+    ALTER COLUMN status TYPE VARCHAR(32);

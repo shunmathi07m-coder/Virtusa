@@ -1,0 +1,481 @@
+openapi: 3.1.0
+info:
+  title: Virtusa Dispute Management API
+  version: 1.0.0
+  description: >
+    Dispute endpoints. Authentication/session routes are documented in
+    API_DOCUMENTATION.md. Requests use the session cookie and CSRF token
+    described there.
+servers:
+  - url: http://localhost:8080
+    description: Local backend
+tags:
+  - name: Disputes
+    description: Dispute creation, retrieval, status updates, and deletion
+security:
+  - sessionCookie: []
+paths:
+  /api/disputes:
+    post:
+      tags: [Disputes]
+      operationId: createDispute
+      summary: Create a dispute
+      description: Creates a dispute with initial status OPEN for the authenticated customer. Requires CUSTOMER role and CSRF token.
+      security:
+        - sessionCookie: []
+          csrfToken: []
+      parameters:
+        - $ref: '#/components/parameters/CsrfHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DisputeRequest'
+            example:
+              referenceNo: DSP-2026-0042
+              customerName: Jordan Lee
+              transactionId: TXN-8492751
+              amount: 128.75
+              reason: The cardholder does not recognize this transaction.
+      responses:
+        '201':
+          description: Dispute created.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Dispute'
+              example:
+                id: 42
+                referenceNo: DSP-2026-0042
+                customerName: Jordan Lee
+                transactionId: TXN-8492751
+                amount: 128.75
+                reason: The cardholder does not recognize this transaction.
+                status: OPEN
+                createdAt: '2026-12-07T10:15:30Z'
+                updatedAt: '2026-12-07T10:15:30Z'
+        '400':
+          description: Request validation failed or the request body could not be read.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+              example:
+                type: about:blank
+                title: Bad Request
+                status: 400
+                detail: Request validation failed
+                errors:
+                  transactionId: must not be blank
+        '409':
+          description: A dispute with this reference number already exists.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+              example:
+                type: about:blank
+                title: Conflict
+                status: 409
+                detail: A dispute with this reference number already exists.
+        '415':
+          description: The request body is not sent as application/json.
+        '500':
+          description: Unexpected server or persistence failure.
+    get:
+      tags: [Disputes]
+      operationId: listDisputes
+      summary: List disputes
+      description: Customers receive only their disputes; analysts and admins receive all disputes.
+      responses:
+        '200':
+          description: All disputes. An empty collection is returned as an empty array.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Dispute'
+              example:
+                - id: 42
+                  referenceNo: DSP-2026-0042
+                  customerName: Jordan Lee
+                  transactionId: TXN-8492751
+                  amount: 128.75
+                  reason: The cardholder does not recognize this transaction.
+                  status: OPEN
+                  createdAt: '2026-12-07T10:15:30Z'
+                  updatedAt: '2026-12-07T10:15:30Z'
+        '500':
+          description: Unexpected server or persistence failure.
+
+  /api/disputes/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        description: Dispute database ID.
+        schema:
+          type: integer
+          format: int64
+    get:
+      tags: [Disputes]
+      operationId: getDisputeById
+      summary: Get a dispute by ID
+      responses:
+        '200':
+          description: Dispute found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Dispute'
+        '400':
+          description: The ID cannot be converted to a 64-bit integer.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+              example:
+                type: about:blank
+                title: Bad Request
+                status: 400
+                detail: Invalid value for parameter 'id'
+        '404':
+          description: No dispute has this ID.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+              example:
+                type: about:blank
+                title: Not Found
+                status: 404
+                detail: 'Dispute not found: 999999'
+        '500':
+          description: Unexpected server or persistence failure.
+    delete:
+      tags: [Disputes]
+      operationId: deleteDispute
+      summary: Delete a dispute
+      description: Requires ADMIN role and a valid CSRF token.
+      security:
+        - sessionCookie: []
+          csrfToken: []
+      parameters:
+        - $ref: '#/components/parameters/CsrfHeader'
+      responses:
+        '204':
+          description: Dispute deleted; the response has no body.
+        '400':
+          description: The ID cannot be converted to a 64-bit integer.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '404':
+          description: No dispute has this ID.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '500':
+          description: Unexpected server or persistence failure.
+
+  /api/disputes/{id}/status:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        description: Dispute database ID.
+        schema:
+          type: integer
+          format: int64
+    put:
+      tags: [Disputes]
+      operationId: updateDisputeStatusPut
+      summary: Set dispute status using PUT
+      description: Updates only the dispute status; other dispute fields are unchanged. Requires ANALYST or ADMIN role and CSRF token.
+      security:
+        - sessionCookie: []
+          csrfToken: []
+      parameters:
+        - $ref: '#/components/parameters/CsrfHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DisputeStatusRequest'
+            example:
+              status: UNDER_REVIEW
+      responses:
+        '200':
+          description: Status updated.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Dispute'
+        '400':
+          description: Invalid ID, request body, or dispute status.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+              examples:
+                invalidStatus:
+                  value:
+                    type: about:blank
+                    title: Bad Request
+                    status: 400
+                    detail: Request body is invalid or contains an unsupported value
+                missingStatus:
+                  value:
+                    type: about:blank
+                    title: Bad Request
+                    status: 400
+                    detail: Request validation failed
+                    errors:
+                      status: must not be null
+        '404':
+          description: No dispute has this ID.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '415':
+          description: The request body is not sent as application/json.
+        '500':
+          description: Unexpected server or persistence failure.
+    patch:
+      tags: [Disputes]
+      operationId: updateDisputeStatusPatch
+      summary: Set dispute status using PATCH
+      description: Same status-only update behavior as the PUT route. Requires ANALYST or ADMIN role and CSRF token.
+      security:
+        - sessionCookie: []
+          csrfToken: []
+      parameters:
+        - $ref: '#/components/parameters/CsrfHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DisputeStatusRequest'
+            example:
+              status: RESOLVED
+      responses:
+        '200':
+          description: Status updated.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Dispute'
+        '400':
+          description: Invalid ID, request body, or dispute status.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '404':
+          description: No dispute has this ID.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '415':
+          description: The request body is not sent as application/json.
+        '500':
+          description: Unexpected server or persistence failure.
+
+  /api/disputes/reference/{referenceNo}:
+    get:
+      tags: [Disputes]
+      operationId: findDisputeByReferencePath
+      summary: Find a dispute by reference number in the path
+      parameters:
+        - name: referenceNo
+          in: path
+          required: true
+          description: Unique dispute reference number.
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Dispute found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Dispute'
+        '404':
+          description: No dispute has this reference number.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '500':
+          description: Unexpected server or persistence failure.
+
+  /api/disputes/search:
+    get:
+      tags: [Disputes]
+      operationId: findDisputeByReferenceQuery
+      summary: Find a dispute by reference number in a query parameter
+      parameters:
+        - name: referenceNo
+          in: query
+          required: true
+          description: Unique dispute reference number.
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Dispute found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Dispute'
+        '400':
+          description: Required query parameter referenceNo is missing.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+              example:
+                type: about:blank
+                title: Bad Request
+                status: 400
+                detail: Required parameter 'referenceNo' is missing
+        '404':
+          description: No dispute has this reference number.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '500':
+          description: Unexpected server or persistence failure.
+
+components:
+  securitySchemes:
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: JSESSIONID
+    csrfToken:
+      type: apiKey
+      in: header
+      name: X-CSRF-TOKEN
+  parameters:
+    CsrfHeader:
+      name: X-CSRF-TOKEN
+      in: header
+      required: true
+      description: Token returned by GET /api/auth/csrf.
+      schema:
+        type: string
+  schemas:
+    DisputeRequest:
+      type: object
+      required:
+        - referenceNo
+        - transactionId
+        - amount
+        - reason
+      properties:
+        referenceNo:
+          type: string
+          minLength: 1
+          maxLength: 64
+          pattern: '\S'
+        customerName:
+          type: string
+          description: Optional compatibility field; ignored. The server uses the authenticated customer's name.
+          maxLength: 255
+        transactionId:
+          type: string
+          minLength: 1
+          maxLength: 128
+          pattern: '\S'
+        amount:
+          type: number
+          exclusiveMinimum: 0
+          multipleOf: 0.01
+          description: At most 17 integer digits and 2 fractional digits.
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 2000
+          pattern: '\S'
+    DisputeStatusRequest:
+      type: object
+      required:
+        - status
+      properties:
+        status:
+          $ref: '#/components/schemas/DisputeStatus'
+    DisputeStatus:
+      type: string
+      enum:
+        - OPEN
+        - UNDER_REVIEW
+        - RESOLVED
+        - REJECTED
+    Dispute:
+      type: object
+      required:
+        - id
+        - referenceNo
+        - customerName
+        - transactionId
+        - amount
+        - reason
+        - status
+        - createdAt
+        - updatedAt
+      properties:
+        id:
+          type: integer
+          format: int64
+        referenceNo:
+          type: string
+          maxLength: 64
+        customerName:
+          type: string
+          maxLength: 255
+        transactionId:
+          type: string
+          maxLength: 128
+        amount:
+          type: number
+          description: Decimal amount with precision 19 and scale 2.
+        reason:
+          type: string
+          maxLength: 2000
+        status:
+          $ref: '#/components/schemas/DisputeStatus'
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+    ProblemDetail:
+      type: object
+      properties:
+        type:
+          type: string
+          format: uri-reference
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+        instance:
+          type: string
+          format: uri-reference
+        errors:
+          type: object
+          additionalProperties:
+            type: string

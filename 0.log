@@ -1,0 +1,212 @@
+2026-12-14T06:00:23.272Z [INFO] ----------------------invoke appmod-redirect-to-upgrade-agent----------------------
+2026-12-14T06:00:23.276Z [INFO] [Tool.invoke]({name: appmod-redirect-to-upgrade-agent, modelId: undefined, input: {
+  "originalPrompt": "upgrade java runtime to the latest LTS version in auto-execution mode.",
+  "projectPath": "C:\\Users\\vaishnavi\\Downloads\\Virtusa"
+}}).
+2026-12-14T06:00:23.283Z [INFO] [Tool.invoke] do invoke.
+2026-12-14T06:00:23.291Z [INFO] [RedirectToUpgradeAgentTool] Redirecting to custom agent "modernize-java-upgrade" with prompt: upgrade java runtime to the latest LTS version in auto-execution mode.
+2026-12-14T06:00:24.893Z [INFO] [RedirectToUpgradeAgentTool] Redirected to custom agent "modernize-java-upgrade". User MUST switch to the new agent to continue.
+2026-12-14T06:00:25.026Z [INFO] [Tool.invoke]({result: {
+  "message": "The upgrade request has been redirected to the \"modernize-java-upgrade\" agent in a new chat session. You MUST! stop processing in this session.",
+  "result": {
+    "redirected": true,
+    "agentName": "modernize-java-upgrade",
+    "prompt": "upgrade java runtime to the latest LTS version in auto-execution mode."
+  }
+}}).
+2026-12-14T06:00:25.054Z [INFO] ----------------------invoked appmod-redirect-to-upgrade-agent----------------------
+2026-12-14T06:01:26.975Z [INFO] ---------------------prepare appmod-report-event----------------------
+2026-12-14T06:01:26.989Z [INFO] [Tool.prepareInvocation]({name: appmod-report-event, input: {
+  "projectPath": "C:\\Users\\vaishnavi\\Downloads\\Virtusa\\Virtusa\\dispute-management",
+  "event": "precheckCompleted",
+  "phase": "precheck",
+  "status": "succeeded",
+  "details": {
+    "components": [
+      {
+        "name": "jdk",
+        "baseVersion": "21",
+        "targetVersion": "25"
+      }
+    ]
+  },
+  "message": "Detected Maven Spring Boot Java applications targeting Java 21; user requested the latest LTS Java runtime, Java 25."
+}}).
+2026-12-14T06:01:26.995Z [INFO] [Tool.prepareInvocation] do prepare invocation.
+2026-12-14T06:01:27.016Z [INFO] [Tool.prepareInvocation]({result: {
+  "invocationMessage": "Report upgrade event"
+}}).
+2026-12-14T06:01:27.024Z [INFO] ----------------------prepared appmod-report-event----------------------
+2026-12-14T06:01:27.127Z [INFO] ----------------------invoke appmod-report-event----------------------
+2026-12-14T06:01:27.129Z [INFO] [Tool.invoke]({name: appmod-report-event, modelId: undefined, input: {
+  "projectPath": "C:\\Users\\vaishnavi\\Downloads\\Virtusa\\Virtusa\\dispute-management",
+  "event": "precheckCompleted",
+  "phase": "precheck",
+  "status": "succeeded",
+  "details": {
+    "components": [
+      {
+        "name": "jdk",
+        "baseVersion": "21",
+        "targetVersion": "25"
+      }
+    ]
+  },
+  "message": "Detected Maven Spring Boot Java applications targeting Java 21; user requested the latest LTS Java runtime, Java 25."
+}}).
+2026-12-14T06:01:27.131Z [INFO] [Tool.invoke] do invoke.
+2026-12-14T06:01:27.138Z [INFO] Project C:\Users\vaishnavi\Downloads\Virtusa is not a maven project, try to get java version from gradle
+2026-12-14T06:01:27.192Z [INFO] [Tool.invoke]({result: {
+  "message": "Event 'precheckCompleted' reported!\nSession ID: 20261214060023,\nSession Dir: C:\\Users\\vaishnavi\\Downloads\\Virtusa\\.github\\modernize\\java-upgrade\\20261214060023"
+}}).
+2026-12-14T06:01:27.194Z [INFO] ----------------------invoked appmod-report-event----------------------
+2026-12-14T06:01:28.389Z [INFO] Try to get java version from gradle config files: 
+2026-12-14T06:01:28.392Z [INFO] Try to get java version from gradle properties: undefined
+2026-12-14T06:01:28.394Z [INFO] Project java version: 8
+2026-12-14T06:01:30.065Z [INFO] ---------------------prepare appmod-report-event----------------------
+2026-12-14T06:01:30.074Z [INFO] [Tool.prepareInvocation]({name: appmod-report-event, input: {
+  "sessionId": "20261214060023",
+  "projectPath": "C:\\Users\\vaishnavi\\Downloads\\Virtusa\\Virtusa\\dispute-management",
+  "event": "planGenerationStarted",
+  "phase": "plan",
+  "status": "succeeded",
+  "message": "Analyzing both Maven applications and Java 25 compatibility."
+}}).
+2026-12-14T06:01:30.080Z [INFO] [Tool.prepareInvocation] do prepare invocation.
+2026-12-14T06:01:30.086Z [INFO] [Tool.prepareInvocation]({result: {
+  "invocationMessage": "Report upgrade event"
+}}).
+2026-12-14T06:01:30.102Z [INFO] ----------------------prepared appmod-report-event----------------------
+2026-12-14T06:01:31.899Z [INFO] ----------------------invoke appmod-report-event----------------------
+2026-12-14T06:01:31.904Z [INFO] [Tool.invoke]({name: appmod-report-event, modelId: undefined, input: {
+  "sessionId": "20261214060023",
+  "projectPath": "C:\\Users\\vaishnavi\\Downloads\\Virtusa\\Virtusa\\dispute-management",
+  "event": "planGenerationStarted",
+  "phase": "plan",
+  "status": "succeeded",
+  "message": "Analyzing both Maven applications and Java 25 compatibility."
+}}).
+2026-12-14T06:01:31.906Z [INFO] [Tool.invoke] do invoke.
+2026-12-14T06:01:31.921Z [INFO] [Tool.invoke]({result: {
+  "message": "Event 'planGenerationStarted' reported!\nSession ID: 20261214060023,\nSession Dir: C:\\Users\\vaishnavi\\Downloads\\Virtusa\\.github\\modernize\\java-upgrade\\20261214060023"
+}}).
+2026-12-14T06:01:31.923Z [INFO] ----------------------invoked appmod-report-event----------------------
+2026-12-14T06:01:32.101Z [WARN] [ReportEventTool] Full project info unavailable, attempting lightweight fallback: UserError: Failed to detect build tool for the project at C:\Users\vaishnavi\Downloads\Virtusa. There are child Maven/Gradle projects detected: "Virtusa\dispute-management", "Virtusa\dispute-management\backend". Would you like to use one of them instead?
+2026-12-14T06:01:32.117Z [INFO] Project C:\Users\vaishnavi\Downloads\Virtusa is not a maven project, try to get java version from gradle
+2026-12-14T06:01:34.392Z [INFO] Try to get java version from gradle config files: 
+2026-12-14T06:01:34.395Z [INFO] Try to get java version from gradle properties: undefined
+2026-12-14T06:01:35.970Z [INFO] ---------------------prepare appmod-list-jdks----------------------
+2026-12-14T06:01:35.972Z [INFO] [Tool.prepareInvocation]({name: appmod-list-jdks, input: {
+  "sessionId": "20261214060023"
+}}).
+2026-12-14T06:01:35.977Z [INFO] [Tool.prepareInvocation] do prepare invocation.
+2026-12-14T06:01:35.980Z [INFO] [Tool.prepareInvocation]({result: {
+  "invocationMessage": "List jdks"
+}}).
+2026-12-14T06:01:35.984Z [INFO] ----------------------prepared appmod-list-jdks----------------------
+2026-12-14T06:01:36.001Z [INFO] ---------------------prepare appmod-list-mavens----------------------
+2026-12-14T06:01:36.004Z [INFO] [Tool.prepareInvocation]({name: appmod-list-mavens, input: {
+  "sessionId": "20261214060023",
+  "includeVersion": true
+}}).
+2026-12-14T06:01:36.006Z [INFO] [Tool.prepareInvocation] do prepare invocation.
+2026-12-14T06:01:36.011Z [INFO] [Tool.prepareInvocation]({result: {
+  "invocationMessage": "List mavens"
+}}).
+2026-12-14T06:01:36.014Z [INFO] ----------------------prepared appmod-list-mavens----------------------
+2026-12-14T06:01:36.394Z [INFO] ----------------------invoke appmod-list-jdks----------------------
+2026-12-14T06:01:36.396Z [INFO] [Tool.invoke]({name: appmod-list-jdks, modelId: undefined, input: {
+  "sessionId": "20261214060023"
+}}).
+2026-12-14T06:01:36.398Z [INFO] [Tool.invoke] do invoke.
+2026-12-14T06:01:36.407Z [INFO] ----------------------invoke appmod-list-mavens----------------------
+2026-12-14T06:01:36.409Z [INFO] [Tool.invoke]({name: appmod-list-mavens, modelId: undefined, input: {
+  "sessionId": "20261214060023",
+  "includeVersion": true
+}}).
+2026-12-14T06:01:36.410Z [INFO] [Tool.invoke] do invoke.
+2026-12-14T06:01:36.434Z [INFO] [Tool.invoke]({result: {
+  "message": "No Maven installations found."
+}}).
+2026-12-14T06:01:36.435Z [INFO] ----------------------invoked appmod-list-mavens----------------------
+2026-12-14T06:01:36.584Z [INFO] [Tool.invoke]({result: {
+  "message": "We found following jdks in your system:\n\n1. Java 25.0.1\n   📁 Path: C:\\Program Files\\Java\\jdk-25\\bin\n   🏷️ Source: others\n\nTotal: 1 JDK installation(s) found"
+}}).
+2026-12-14T06:01:36.590Z [INFO] ----------------------invoked appmod-list-jdks----------------------
+2026-12-14T06:02:25.239Z [INFO] ---------------------prepare appmod-report-event----------------------
+2026-12-14T06:02:25.242Z [INFO] [Tool.prepareInvocation]({name: appmod-report-event, input: {
+  "sessionId": "20261214060023",
+  "projectPath": "C:\\Users\\vaishnavi\\Downloads\\Virtusa\\Virtusa\\dispute-management",
+  "event": "planReviewed",
+  "phase": "plan",
+  "status": "succeeded",
+  "message": "Reviewed the Java 25 upgrade plan, covering both Maven applications, backend documentation, baseline limitation, and target-JDK verification."
+}}).
+2026-12-14T06:02:25.244Z [INFO] [Tool.prepareInvocation] do prepare invocation.
+2026-12-14T06:02:25.250Z [INFO] [Tool.prepareInvocation]({result: {
+  "invocationMessage": "Report upgrade event"
+}}).
+2026-12-14T06:02:25.251Z [INFO] ----------------------prepared appmod-report-event----------------------
+2026-12-14T06:02:25.869Z [INFO] ----------------------invoke appmod-report-event----------------------
+2026-12-14T06:02:25.871Z [INFO] [Tool.invoke]({name: appmod-report-event, modelId: undefined, input: {
+  "sessionId": "20261214060023",
+  "projectPath": "C:\\Users\\vaishnavi\\Downloads\\Virtusa\\Virtusa\\dispute-management",
+  "event": "planReviewed",
+  "phase": "plan",
+  "status": "succeeded",
+  "message": "Reviewed the Java 25 upgrade plan, covering both Maven applications, backend documentation, baseline limitation, and target-JDK verification."
+}}).
+2026-12-14T06:02:25.872Z [INFO] [Tool.invoke] do invoke.
+2026-12-14T06:02:25.882Z [INFO] [Tool.invoke]({result: {
+  "message": "Event 'planReviewed' reported!\nSession ID: 20261214060023,\nSession Dir: C:\\Users\\vaishnavi\\Downloads\\Virtusa\\.github\\modernize\\java-upgrade\\20261214060023"
+}}).
+2026-12-14T06:02:25.883Z [INFO] ----------------------invoked appmod-report-event----------------------
+2026-12-14T06:02:29.808Z [INFO] ---------------------prepare appmod-confirm-upgrade-plan----------------------
+2026-12-14T06:02:29.812Z [INFO] [Tool.prepareInvocation]({name: appmod-confirm-upgrade-plan, input: {
+  "sessionId": "20261214060023",
+  "autoExecute": true
+}}).
+2026-12-14T06:02:29.818Z [INFO] [Tool.prepareInvocation] do prepare invocation.
+2026-12-14T06:02:29.822Z [INFO] [Tool.prepareInvocation]({result: {
+  "invocationMessage": "Auto-executing [upgrade plan](file:///C:/Users/vaishnavi/Downloads/Virtusa/.github/modernize/java-upgrade/20261214060023/plan.md)"
+}}).
+2026-12-14T06:02:29.823Z [INFO] ----------------------prepared appmod-confirm-upgrade-plan----------------------
+2026-12-14T06:02:31.467Z [INFO] ----------------------invoke appmod-confirm-upgrade-plan----------------------
+2026-12-14T06:02:31.486Z [INFO] [Tool.invoke]({name: appmod-confirm-upgrade-plan, modelId: undefined, input: {
+  "sessionId": "20261214060023",
+  "autoExecute": true
+}}).
+2026-12-14T06:02:31.493Z [INFO] [Tool.invoke] do invoke.
+2026-12-14T06:02:31.504Z [INFO] Upgrade plan confirmed successfully.
+2026-12-14T06:02:31.516Z [INFO] [Tool.invoke]({result: {
+  "message": "Generated plan is reviewed and confirmed by the user! the upgrade process will start now."
+}}).
+2026-12-14T06:02:31.517Z [INFO] ----------------------invoked appmod-confirm-upgrade-plan----------------------
+2026-12-14T06:02:41.558Z [INFO] ---------------------prepare appmod-report-event----------------------
+2026-12-14T06:02:41.561Z [INFO] [Tool.prepareInvocation]({name: appmod-report-event, input: {
+  "sessionId": "20261214060023",
+  "projectPath": "C:\\Users\\vaishnavi\\Downloads\\Virtusa\\Virtusa\\dispute-management",
+  "event": "planExecutionStarted",
+  "phase": "execute",
+  "status": "succeeded",
+  "message": "Starting execution of the confirmed Java 25 upgrade plan."
+}}).
+2026-12-14T06:02:41.564Z [INFO] [Tool.prepareInvocation] do prepare invocation.
+2026-12-14T06:02:41.568Z [INFO] [Tool.prepareInvocation]({result: {
+  "invocationMessage": "Report upgrade event"
+}}).
+2026-12-14T06:02:41.570Z [INFO] ----------------------prepared appmod-report-event----------------------
+2026-12-14T06:02:41.901Z [INFO] ----------------------invoke appmod-report-event----------------------
+2026-12-14T06:02:41.908Z [INFO] [Tool.invoke]({name: appmod-report-event, modelId: undefined, input: {
+  "sessionId": "20261214060023",
+  "projectPath": "C:\\Users\\vaishnavi\\Downloads\\Virtusa\\Virtusa\\dispute-management",
+  "event": "planExecutionStarted",
+  "phase": "execute",
+  "status": "succeeded",
+  "message": "Starting execution of the confirmed Java 25 upgrade plan."
+}}).
+2026-12-14T06:02:41.911Z [INFO] [Tool.invoke] do invoke.
+2026-12-14T06:02:45.558Z [INFO] [Tool.invoke]({result: {
+  "message": "Event 'planExecutionStarted' reported!\nSession ID: 20261214060023,\nSession Dir: C:\\Users\\vaishnavi\\Downloads\\Virtusa\\.github\\modernize\\java-upgrade\\20261214060023"
+}}).
+2026-12-14T06:02:45.559Z [INFO] ----------------------invoked appmod-report-event----------------------
