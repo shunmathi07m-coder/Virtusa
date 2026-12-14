@@ -1,0 +1,675 @@
+#
+# There is insufficient memory for the Java Runtime Environment to continue.
+# Native memory allocation (malloc) failed to allocate 18841496 bytes. Error detail: Chunk::new
+# Possible reasons:
+#   The system is out of physical RAM or swap space
+#   This process is running with CompressedOops enabled, and the Java Heap may be blocking the growth of the native heap
+# Possible solutions:
+#   Reduce memory load on the system
+#   Increase physical memory or swap space
+#   Check if swap backing store is full
+#   Decrease Java heap size (-Xmx/-Xms)
+#   Decrease number of Java threads
+#   Decrease Java thread stack sizes (-Xss)
+#   Set larger code cache with -XX:ReservedCodeCacheSize=
+#   JVM is running with Zero Based Compressed Oops mode in which the Java heap is
+#     placed in the first 32GB address space. The Java Heap base address is the
+#     maximum limit for the native heap growth. Please use -XX:HeapBaseMinAddress
+#     to set the Java Heap base and to place the Java Heap above 32GB virtual address.
+# This output file may be truncated or incomplete.
+#
+#  Out of Memory Error (arena.cpp:186), pid=23512, tid=10920
+#
+# JRE version: Java(TM) SE Runtime Environment (25.0.1+8) (build 25.0.1+8-LTS-27)
+# Java VM: Java HotSpot(TM) 64-Bit Server VM (25.0.1+8-LTS-27, mixed mode, sharing, tiered, compressed oops, compressed class ptrs, g1 gc, windows-amd64)
+# No core dump will be written. Minidumps are not enabled by default on client versions of Windows
+#
+
+---------------  S U M M A R Y ------------
+
+Command Line: C:\Users\vijim\AppData\Local\Temp\surefire14852365389006917256\surefirebooter-20261209205737873_3.jar C:\Users\vijim\AppData\Local\Temp\surefire14852365389006917256 2026-12-09T20-57-37_651-jvmRun1 surefire-20261209205737873_1tmp surefire_0-20261209205737873_2tmp
+
+Host: 11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz, 8 cores, 15G,  Windows 11 , 64 bit Build 26100 (10.0.26100.9974)
+Time: Wed Dec  9 20:57:40 2026 India Standard Time elapsed time: 2.070496 seconds (0d 0h 0m 2s)
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x0000027f7c336b00):  JavaThread "C2 CompilerThread1" daemon [_thread_in_native, id=10920, stack(0x000000811dc00000,0x000000811dd00000) (1024K)]
+
+
+Current CompileTask:
+C2:2070 2256       4       org.junit.platform.commons.util.AnnotationUtils::findAnnotation (193 bytes)
+
+Stack: [0x000000811dc00000,0x000000811dd00000]
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+V  [jvm.dll+0x7a6b59]  (no source info available)
+V  [jvm.dll+0x77290d]  (no source info available)
+V  [jvm.dll+0x966153]  (no source info available)
+V  [jvm.dll+0x968751]  (no source info available)
+V  [jvm.dll+0x968e53]  (no source info available)
+V  [jvm.dll+0x2fc756]  (no source info available)
+V  [jvm.dll+0x111b26]  (no source info available)
+V  [jvm.dll+0x111e4e]  (no source info available)
+V  [jvm.dll+0x1a0a22]  (no source info available)
+V  [jvm.dll+0x3b53c2]  (no source info available)
+V  [jvm.dll+0x7ac4ef]  (no source info available)
+V  [jvm.dll+0x2c0ac7]  (no source info available)
+V  [jvm.dll+0x2bfa8f]  (no source info available)
+V  [jvm.dll+0x237b60]  (no source info available)
+V  [jvm.dll+0x2cfb56]  (no source info available)
+V  [jvm.dll+0x2cddd5]  (no source info available)
+V  [jvm.dll+0x48e6d1]  (no source info available)
+V  [jvm.dll+0x906a0d]  (no source info available)
+V  [jvm.dll+0x7a5135]  (no source info available)
+C  [ucrtbase.dll+0x2cd30]  (no source info available)
+C  [KERNEL32.DLL+0x2dda7]  (no source info available)
+C  [ntdll.dll+0xc9c5c]  (no source info available)
+
+Lock stack of current Java thread (top to bottom):
+
+
+---------------  P R O C E S S  ---------------
+
+Threads class SMR info:
+_java_thread_list=0x0000027f0a895480, length=14, elements={
+0x0000027f61264330, 0x0000027f7c2f19d0, 0x0000027f7c2f2430, 0x0000027f7c2f4e30,
+0x0000027f7c2f6fd0, 0x0000027f7c303290, 0x0000027f7c323f90, 0x0000027f7c329c70,
+0x0000027f7c334ac0, 0x0000027f080b7ea0, 0x0000027f080cc650, 0x0000027f7c336b00,
+0x0000027f088a3ea0, 0x0000027f08749a80
+}
+
+Java Threads: ( => current thread )
+  0x0000027f61264330 JavaThread "main"                              [_thread_in_native, id=13748, stack(0x000000811ca00000,0x000000811cb00000) (1024K)]
+  0x0000027f7c2f19d0 JavaThread "Reference Handler"          daemon [_thread_blocked, id=17576, stack(0x000000811d200000,0x000000811d300000) (1024K)]
+  0x0000027f7c2f2430 JavaThread "Finalizer"                  daemon [_thread_blocked, id=14668, stack(0x000000811d300000,0x000000811d400000) (1024K)]
+  0x0000027f7c2f4e30 JavaThread "Signal Dispatcher"          daemon [_thread_blocked, id=26060, stack(0x000000811d400000,0x000000811d500000) (1024K)]
+  0x0000027f7c2f6fd0 JavaThread "Attach Listener"            daemon [_thread_blocked, id=9576, stack(0x000000811d500000,0x000000811d600000) (1024K)]
+  0x0000027f7c303290 JavaThread "Service Thread"             daemon [_thread_blocked, id=16708, stack(0x000000811d600000,0x000000811d700000) (1024K)]
+  0x0000027f7c323f90 JavaThread "Monitor Deflation Thread"   daemon [_thread_blocked, id=18580, stack(0x000000811d700000,0x000000811d800000) (1024K)]
+  0x0000027f7c329c70 JavaThread "C2 CompilerThread0"         daemon [_thread_in_native, id=8244, stack(0x000000811d800000,0x000000811d900000) (1024K)]
+  0x0000027f7c334ac0 JavaThread "C1 CompilerThread0"         daemon [_thread_blocked, id=25668, stack(0x000000811d900000,0x000000811da00000) (1024K)]
+  0x0000027f080b7ea0 JavaThread "Notification Thread"        daemon [_thread_blocked, id=25880, stack(0x000000811da00000,0x000000811db00000) (1024K)]
+  0x0000027f080cc650 JavaThread "Common-Cleaner"             daemon [_thread_blocked, id=10076, stack(0x000000811db00000,0x000000811dc00000) (1024K)]
+=>0x0000027f7c336b00 JavaThread "C2 CompilerThread1"         daemon [_thread_in_native, id=10920, stack(0x000000811dc00000,0x000000811dd00000) (1024K)]
+  0x0000027f088a3ea0 JavaThread "surefire-forkedjvm-stream-flusher" daemon [_thread_blocked, id=17556, stack(0x000000811dd00000,0x000000811de00000) (1024K)]
+  0x0000027f08749a80 JavaThread "surefire-forkedjvm-command-thread" daemon [_thread_in_native, id=3504, stack(0x000000811de00000,0x000000811df00000) (1024K)]
+Total: 14
+
+Other Threads:
+  0x0000027f7c2dca90 VMThread "VM Thread"                           [id=9648, stack(0x000000811d100000,0x000000811d200000) (1024K)]
+  0x0000027f7c2cdac0 WatcherThread "VM Periodic Task Thread"        [id=18536, stack(0x000000811d000000,0x000000811d100000) (1024K)]
+  0x0000027f63638da0 WorkerThread "GC Thread#0"                     [id=24712, stack(0x000000811cb00000,0x000000811cc00000) (1024K)]
+  0x0000027f0926cbd0 WorkerThread "GC Thread#1"                     [id=28324, stack(0x000000811e000000,0x000000811e100000) (1024K)]
+  0x0000027f09269c60 WorkerThread "GC Thread#2"                     [id=6316, stack(0x000000811e100000,0x000000811e200000) (1024K)]
+  0x0000027f0926a0b0 WorkerThread "GC Thread#3"                     [id=18404, stack(0x000000811e200000,0x000000811e300000) (1024K)]
+  0x0000027f0926a500 WorkerThread "GC Thread#4"                     [id=992, stack(0x000000811e300000,0x000000811e400000) (1024K)]
+  0x0000027f0926ba90 WorkerThread "GC Thread#5"                     [id=6232, stack(0x000000811e400000,0x000000811e500000) (1024K)]
+  0x0000027f7c182b80 ConcurrentGCThread "G1 Main Marker"            [id=27120, stack(0x000000811cc00000,0x000000811cd00000) (1024K)]
+  0x0000027f7c183520 WorkerThread "G1 Conc#0"                       [id=5944, stack(0x000000811cd00000,0x000000811ce00000) (1024K)]
+  0x0000027f7c195060 ConcurrentGCThread "G1 Refine#0"               [id=18836, stack(0x000000811ce00000,0x000000811cf00000) (1024K)]
+  0x0000027f7c195b70 ConcurrentGCThread "G1 Service"                [id=26000, stack(0x000000811cf00000,0x000000811d000000) (1024K)]
+Total: 12
+
+Threads with active compile tasks:
+C2 CompilerThread0  2161 2476       4       java.lang.invoke.MethodType::methodType (69 bytes)
+C2 CompilerThread1  2161 2256       4       org.junit.platform.commons.util.AnnotationUtils::findAnnotation (193 bytes)
+Total: 2
+
+VM state: not at safepoint (normal execution)
+
+VM Mutex/Monitor currently owned by a thread: None
+
+Heap address: 0x0000000704200000, size: 4030 MB, Compressed Oops mode: Zero based, Oop shift amount: 3
+
+CDS archive(s) mapped at: [0x0000000008000000-0x0000000008dd0000-0x0000000008dd0000), size 14483456, SharedBaseAddress: 0x0000000008000000, ArchiveRelocationMode: 1.
+Compressed class space mapped at: 0x0000000009000000-0x0000000049000000, reserved size: 1073741824
+UseCompressedClassPointers 1, UseCompactObjectHeaders 0
+Narrow klass pointer bits 32, Max shift 3
+Narrow klass base: 0x0000000008000000, Narrow klass shift: 0
+Encoding Range: [0x0000000008000000 - 0x0000000108000000), (4294967296 bytes)
+Klass Range:    [0x0000000008010000 - 0x0000000049000000), (1090453504 bytes)
+Klass ID Range:  [65536 - 1090519033) (1090453497)
+Protection zone: [0x0000000008000000 - 0x0000000008010000), (65536 bytes)
+
+GC Precious Log:
+ CardTable entry size: 512
+ Card Set container configuration: InlinePtr #cards 4 size 8 Array Of Cards #cards 16 size 48 Howl #buckets 8 coarsen threshold 3686 Howl Bitmap #cards 512 size 80 coarsen threshold 460 Card regions per heap region 1 cards per card region 4096
+ CPUs: 8 total, 8 available
+ Memory: 16117M
+ Large Page Support: Disabled
+ NUMA Support: Disabled
+ Compressed Oops: Enabled (Zero based)
+ Heap Region Size: 2M
+ Heap Min Capacity: 8M
+ Heap Initial Capacity: 252M
+ Heap Max Capacity: 4030M
+ Pre-touch: Disabled
+ Parallel Workers: 8
+ Concurrent Workers: 2
+ Concurrent Refinement Workers: 8
+ Periodic GC: Disabled
+
+Heap:
+ garbage-first heap   total reserved 4126720K, committed 260096K, used 14059K [0x0000000704200000, 0x0000000800000000)
+  region size 2048K, 6 young (12288K), 3 survivors (6144K)
+
+Heap Regions: E=young(eden), S=young(survivor), O=old, HS=humongous(starts), HC=humongous(continues), CS=collection set, F=free, TAMS=top-at-mark-start, PB=parsable bottom
+|   0|0x0000000704200000, 0x0000000704400000, 0x0000000704400000|100%| O|  |TAMS 0x0000000704200000| PB 0x0000000704200000| Untracked |  0
+|   1|0x0000000704400000, 0x0000000704495590, 0x0000000704600000| 29%| O|  |TAMS 0x0000000704400000| PB 0x0000000704400000| Untracked |  0
+|   2|0x0000000704600000, 0x0000000704600000, 0x0000000704800000|  0%| F|  |TAMS 0x0000000704600000| PB 0x0000000704600000| Untracked |  0
+|   3|0x0000000704800000, 0x0000000704800000, 0x0000000704a00000|  0%| F|  |TAMS 0x0000000704800000| PB 0x0000000704800000| Untracked |  0
+|   4|0x0000000704a00000, 0x0000000704a00000, 0x0000000704c00000|  0%| F|  |TAMS 0x0000000704a00000| PB 0x0000000704a00000| Untracked |  0
+|   5|0x0000000704c00000, 0x0000000704c00000, 0x0000000704e00000|  0%| F|  |TAMS 0x0000000704c00000| PB 0x0000000704c00000| Untracked |  0
+|   6|0x0000000704e00000, 0x0000000704e00000, 0x0000000705000000|  0%| F|  |TAMS 0x0000000704e00000| PB 0x0000000704e00000| Untracked |  0
+|   7|0x0000000705000000, 0x0000000705000000, 0x0000000705200000|  0%| F|  |TAMS 0x0000000705000000| PB 0x0000000705000000| Untracked |  0
+|   8|0x0000000705200000, 0x0000000705200000, 0x0000000705400000|  0%| F|  |TAMS 0x0000000705200000| PB 0x0000000705200000| Untracked |  0
+|   9|0x0000000705400000, 0x0000000705400000, 0x0000000705600000|  0%| F|  |TAMS 0x0000000705400000| PB 0x0000000705400000| Untracked |  0
+|  10|0x0000000705600000, 0x0000000705600000, 0x0000000705800000|  0%| F|  |TAMS 0x0000000705600000| PB 0x0000000705600000| Untracked |  0
+|  11|0x0000000705800000, 0x0000000705800000, 0x0000000705a00000|  0%| F|  |TAMS 0x0000000705800000| PB 0x0000000705800000| Untracked |  0
+|  12|0x0000000705a00000, 0x0000000705a00000, 0x0000000705c00000|  0%| F|  |TAMS 0x0000000705a00000| PB 0x0000000705a00000| Untracked |  0
+|  13|0x0000000705c00000, 0x0000000705c00000, 0x0000000705e00000|  0%| F|  |TAMS 0x0000000705c00000| PB 0x0000000705c00000| Untracked |  0
+|  14|0x0000000705e00000, 0x0000000705e00000, 0x0000000706000000|  0%| F|  |TAMS 0x0000000705e00000| PB 0x0000000705e00000| Untracked |  0
+|  15|0x0000000706000000, 0x0000000706000000, 0x0000000706200000|  0%| F|  |TAMS 0x0000000706000000| PB 0x0000000706000000| Untracked |  0
+|  16|0x0000000706200000, 0x0000000706200000, 0x0000000706400000|  0%| F|  |TAMS 0x0000000706200000| PB 0x0000000706200000| Untracked |  0
+|  17|0x0000000706400000, 0x0000000706400000, 0x0000000706600000|  0%| F|  |TAMS 0x0000000706400000| PB 0x0000000706400000| Untracked |  0
+|  18|0x0000000706600000, 0x0000000706600000, 0x0000000706800000|  0%| F|  |TAMS 0x0000000706600000| PB 0x0000000706600000| Untracked |  0
+|  19|0x0000000706800000, 0x0000000706800000, 0x0000000706a00000|  0%| F|  |TAMS 0x0000000706800000| PB 0x0000000706800000| Untracked |  0
+|  20|0x0000000706a00000, 0x0000000706a00000, 0x0000000706c00000|  0%| F|  |TAMS 0x0000000706a00000| PB 0x0000000706a00000| Untracked |  0
+|  21|0x0000000706c00000, 0x0000000706c00000, 0x0000000706e00000|  0%| F|  |TAMS 0x0000000706c00000| PB 0x0000000706c00000| Untracked |  0
+|  22|0x0000000706e00000, 0x0000000706e00000, 0x0000000707000000|  0%| F|  |TAMS 0x0000000706e00000| PB 0x0000000706e00000| Untracked |  0
+|  23|0x0000000707000000, 0x0000000707000000, 0x0000000707200000|  0%| F|  |TAMS 0x0000000707000000| PB 0x0000000707000000| Untracked |  0
+|  24|0x0000000707200000, 0x0000000707200000, 0x0000000707400000|  0%| F|  |TAMS 0x0000000707200000| PB 0x0000000707200000| Untracked |  0
+|  25|0x0000000707400000, 0x0000000707400000, 0x0000000707600000|  0%| F|  |TAMS 0x0000000707400000| PB 0x0000000707400000| Untracked |  0
+|  26|0x0000000707600000, 0x0000000707600000, 0x0000000707800000|  0%| F|  |TAMS 0x0000000707600000| PB 0x0000000707600000| Untracked |  0
+|  27|0x0000000707800000, 0x0000000707800000, 0x0000000707a00000|  0%| F|  |TAMS 0x0000000707800000| PB 0x0000000707800000| Untracked |  0
+|  28|0x0000000707a00000, 0x0000000707a00000, 0x0000000707c00000|  0%| F|  |TAMS 0x0000000707a00000| PB 0x0000000707a00000| Untracked |  0
+|  29|0x0000000707c00000, 0x0000000707c00000, 0x0000000707e00000|  0%| F|  |TAMS 0x0000000707c00000| PB 0x0000000707c00000| Untracked |  0
+|  30|0x0000000707e00000, 0x0000000707e00000, 0x0000000708000000|  0%| F|  |TAMS 0x0000000707e00000| PB 0x0000000707e00000| Untracked |  0
+|  31|0x0000000708000000, 0x0000000708000000, 0x0000000708200000|  0%| F|  |TAMS 0x0000000708000000| PB 0x0000000708000000| Untracked |  0
+|  32|0x0000000708200000, 0x0000000708200000, 0x0000000708400000|  0%| F|  |TAMS 0x0000000708200000| PB 0x0000000708200000| Untracked |  0
+|  33|0x0000000708400000, 0x0000000708400000, 0x0000000708600000|  0%| F|  |TAMS 0x0000000708400000| PB 0x0000000708400000| Untracked |  0
+|  34|0x0000000708600000, 0x0000000708600000, 0x0000000708800000|  0%| F|  |TAMS 0x0000000708600000| PB 0x0000000708600000| Untracked |  0
+|  35|0x0000000708800000, 0x0000000708800000, 0x0000000708a00000|  0%| F|  |TAMS 0x0000000708800000| PB 0x0000000708800000| Untracked |  0
+|  36|0x0000000708a00000, 0x0000000708a00000, 0x0000000708c00000|  0%| F|  |TAMS 0x0000000708a00000| PB 0x0000000708a00000| Untracked |  0
+|  37|0x0000000708c00000, 0x0000000708c00000, 0x0000000708e00000|  0%| F|  |TAMS 0x0000000708c00000| PB 0x0000000708c00000| Untracked |  0
+|  38|0x0000000708e00000, 0x0000000708e00000, 0x0000000709000000|  0%| F|  |TAMS 0x0000000708e00000| PB 0x0000000708e00000| Untracked |  0
+|  39|0x0000000709000000, 0x0000000709000000, 0x0000000709200000|  0%| F|  |TAMS 0x0000000709000000| PB 0x0000000709000000| Untracked |  0
+|  40|0x0000000709200000, 0x0000000709200000, 0x0000000709400000|  0%| F|  |TAMS 0x0000000709200000| PB 0x0000000709200000| Untracked |  0
+|  41|0x0000000709400000, 0x0000000709400000, 0x0000000709600000|  0%| F|  |TAMS 0x0000000709400000| PB 0x0000000709400000| Untracked |  0
+|  42|0x0000000709600000, 0x0000000709600000, 0x0000000709800000|  0%| F|  |TAMS 0x0000000709600000| PB 0x0000000709600000| Untracked |  0
+|  43|0x0000000709800000, 0x0000000709800000, 0x0000000709a00000|  0%| F|  |TAMS 0x0000000709800000| PB 0x0000000709800000| Untracked |  0
+|  44|0x0000000709a00000, 0x0000000709a00000, 0x0000000709c00000|  0%| F|  |TAMS 0x0000000709a00000| PB 0x0000000709a00000| Untracked |  0
+|  45|0x0000000709c00000, 0x0000000709c00000, 0x0000000709e00000|  0%| F|  |TAMS 0x0000000709c00000| PB 0x0000000709c00000| Untracked |  0
+|  46|0x0000000709e00000, 0x0000000709e00000, 0x000000070a000000|  0%| F|  |TAMS 0x0000000709e00000| PB 0x0000000709e00000| Untracked |  0
+|  47|0x000000070a000000, 0x000000070a000000, 0x000000070a200000|  0%| F|  |TAMS 0x000000070a000000| PB 0x000000070a000000| Untracked |  0
+|  48|0x000000070a200000, 0x000000070a200000, 0x000000070a400000|  0%| F|  |TAMS 0x000000070a200000| PB 0x000000070a200000| Untracked |  0
+|  49|0x000000070a400000, 0x000000070a400000, 0x000000070a600000|  0%| F|  |TAMS 0x000000070a400000| PB 0x000000070a400000| Untracked |  0
+|  50|0x000000070a600000, 0x000000070a600000, 0x000000070a800000|  0%| F|  |TAMS 0x000000070a600000| PB 0x000000070a600000| Untracked |  0
+|  51|0x000000070a800000, 0x000000070a800000, 0x000000070aa00000|  0%| F|  |TAMS 0x000000070a800000| PB 0x000000070a800000| Untracked |  0
+|  52|0x000000070aa00000, 0x000000070aa00000, 0x000000070ac00000|  0%| F|  |TAMS 0x000000070aa00000| PB 0x000000070aa00000| Untracked |  0
+|  53|0x000000070ac00000, 0x000000070ac00000, 0x000000070ae00000|  0%| F|  |TAMS 0x000000070ac00000| PB 0x000000070ac00000| Untracked |  0
+|  54|0x000000070ae00000, 0x000000070ae00000, 0x000000070b000000|  0%| F|  |TAMS 0x000000070ae00000| PB 0x000000070ae00000| Untracked |  0
+|  55|0x000000070b000000, 0x000000070b000000, 0x000000070b200000|  0%| F|  |TAMS 0x000000070b000000| PB 0x000000070b000000| Untracked |  0
+|  56|0x000000070b200000, 0x000000070b200000, 0x000000070b400000|  0%| F|  |TAMS 0x000000070b200000| PB 0x000000070b200000| Untracked |  0
+|  57|0x000000070b400000, 0x000000070b400000, 0x000000070b600000|  0%| F|  |TAMS 0x000000070b400000| PB 0x000000070b400000| Untracked |  0
+|  58|0x000000070b600000, 0x000000070b600000, 0x000000070b800000|  0%| F|  |TAMS 0x000000070b600000| PB 0x000000070b600000| Untracked |  0
+|  59|0x000000070b800000, 0x000000070b800000, 0x000000070ba00000|  0%| F|  |TAMS 0x000000070b800000| PB 0x000000070b800000| Untracked |  0
+|  60|0x000000070ba00000, 0x000000070ba00000, 0x000000070bc00000|  0%| F|  |TAMS 0x000000070ba00000| PB 0x000000070ba00000| Untracked |  0
+|  61|0x000000070bc00000, 0x000000070bc00000, 0x000000070be00000|  0%| F|  |TAMS 0x000000070bc00000| PB 0x000000070bc00000| Untracked |  0
+|  62|0x000000070be00000, 0x000000070be00000, 0x000000070c000000|  0%| F|  |TAMS 0x000000070be00000| PB 0x000000070be00000| Untracked |  0
+|  63|0x000000070c000000, 0x000000070c000000, 0x000000070c200000|  0%| F|  |TAMS 0x000000070c000000| PB 0x000000070c000000| Untracked |  0
+|  64|0x000000070c200000, 0x000000070c200000, 0x000000070c400000|  0%| F|  |TAMS 0x000000070c200000| PB 0x000000070c200000| Untracked |  0
+|  65|0x000000070c400000, 0x000000070c400000, 0x000000070c600000|  0%| F|  |TAMS 0x000000070c400000| PB 0x000000070c400000| Untracked |  0
+|  66|0x000000070c600000, 0x000000070c600000, 0x000000070c800000|  0%| F|  |TAMS 0x000000070c600000| PB 0x000000070c600000| Untracked |  0
+|  67|0x000000070c800000, 0x000000070c800000, 0x000000070ca00000|  0%| F|  |TAMS 0x000000070c800000| PB 0x000000070c800000| Untracked |  0
+|  68|0x000000070ca00000, 0x000000070ca00000, 0x000000070cc00000|  0%| F|  |TAMS 0x000000070ca00000| PB 0x000000070ca00000| Untracked |  0
+|  69|0x000000070cc00000, 0x000000070cc00000, 0x000000070ce00000|  0%| F|  |TAMS 0x000000070cc00000| PB 0x000000070cc00000| Untracked |  0
+|  70|0x000000070ce00000, 0x000000070ce00000, 0x000000070d000000|  0%| F|  |TAMS 0x000000070ce00000| PB 0x000000070ce00000| Untracked |  0
+|  71|0x000000070d000000, 0x000000070d000000, 0x000000070d200000|  0%| F|  |TAMS 0x000000070d000000| PB 0x000000070d000000| Untracked |  0
+|  72|0x000000070d200000, 0x000000070d200000, 0x000000070d400000|  0%| F|  |TAMS 0x000000070d200000| PB 0x000000070d200000| Untracked |  0
+|  73|0x000000070d400000, 0x000000070d400000, 0x000000070d600000|  0%| F|  |TAMS 0x000000070d400000| PB 0x000000070d400000| Untracked |  0
+|  74|0x000000070d600000, 0x000000070d600000, 0x000000070d800000|  0%| F|  |TAMS 0x000000070d600000| PB 0x000000070d600000| Untracked |  0
+|  75|0x000000070d800000, 0x000000070d800000, 0x000000070da00000|  0%| F|  |TAMS 0x000000070d800000| PB 0x000000070d800000| Untracked |  0
+|  76|0x000000070da00000, 0x000000070da00000, 0x000000070dc00000|  0%| F|  |TAMS 0x000000070da00000| PB 0x000000070da00000| Untracked |  0
+|  77|0x000000070dc00000, 0x000000070dc00000, 0x000000070de00000|  0%| F|  |TAMS 0x000000070dc00000| PB 0x000000070dc00000| Untracked |  0
+|  78|0x000000070de00000, 0x000000070de00000, 0x000000070e000000|  0%| F|  |TAMS 0x000000070de00000| PB 0x000000070de00000| Untracked |  0
+|  79|0x000000070e000000, 0x000000070e000000, 0x000000070e200000|  0%| F|  |TAMS 0x000000070e000000| PB 0x000000070e000000| Untracked |  0
+|  80|0x000000070e200000, 0x000000070e200000, 0x000000070e400000|  0%| F|  |TAMS 0x000000070e200000| PB 0x000000070e200000| Untracked |  0
+|  81|0x000000070e400000, 0x000000070e400000, 0x000000070e600000|  0%| F|  |TAMS 0x000000070e400000| PB 0x000000070e400000| Untracked |  0
+|  82|0x000000070e600000, 0x000000070e600000, 0x000000070e800000|  0%| F|  |TAMS 0x000000070e600000| PB 0x000000070e600000| Untracked |  0
+|  83|0x000000070e800000, 0x000000070e800000, 0x000000070ea00000|  0%| F|  |TAMS 0x000000070e800000| PB 0x000000070e800000| Untracked |  0
+|  84|0x000000070ea00000, 0x000000070ea00000, 0x000000070ec00000|  0%| F|  |TAMS 0x000000070ea00000| PB 0x000000070ea00000| Untracked |  0
+|  85|0x000000070ec00000, 0x000000070ec00000, 0x000000070ee00000|  0%| F|  |TAMS 0x000000070ec00000| PB 0x000000070ec00000| Untracked |  0
+|  86|0x000000070ee00000, 0x000000070ee00000, 0x000000070f000000|  0%| F|  |TAMS 0x000000070ee00000| PB 0x000000070ee00000| Untracked |  0
+|  87|0x000000070f000000, 0x000000070f000000, 0x000000070f200000|  0%| F|  |TAMS 0x000000070f000000| PB 0x000000070f000000| Untracked |  0
+|  88|0x000000070f200000, 0x000000070f200000, 0x000000070f400000|  0%| F|  |TAMS 0x000000070f200000| PB 0x000000070f200000| Untracked |  0
+|  89|0x000000070f400000, 0x000000070f400000, 0x000000070f600000|  0%| F|  |TAMS 0x000000070f400000| PB 0x000000070f400000| Untracked |  0
+|  90|0x000000070f600000, 0x000000070f600000, 0x000000070f800000|  0%| F|  |TAMS 0x000000070f600000| PB 0x000000070f600000| Untracked |  0
+|  91|0x000000070f800000, 0x000000070f800000, 0x000000070fa00000|  0%| F|  |TAMS 0x000000070f800000| PB 0x000000070f800000| Untracked |  0
+|  92|0x000000070fa00000, 0x000000070fa00000, 0x000000070fc00000|  0%| F|  |TAMS 0x000000070fa00000| PB 0x000000070fa00000| Untracked |  0
+|  93|0x000000070fc00000, 0x000000070fc00000, 0x000000070fe00000|  0%| F|  |TAMS 0x000000070fc00000| PB 0x000000070fc00000| Untracked |  0
+|  94|0x000000070fe00000, 0x000000070fe00000, 0x0000000710000000|  0%| F|  |TAMS 0x000000070fe00000| PB 0x000000070fe00000| Untracked |  0
+|  95|0x0000000710000000, 0x0000000710000000, 0x0000000710200000|  0%| F|  |TAMS 0x0000000710000000| PB 0x0000000710000000| Untracked |  0
+|  96|0x0000000710200000, 0x0000000710200000, 0x0000000710400000|  0%| F|  |TAMS 0x0000000710200000| PB 0x0000000710200000| Untracked |  0
+|  97|0x0000000710400000, 0x0000000710400000, 0x0000000710600000|  0%| F|  |TAMS 0x0000000710400000| PB 0x0000000710400000| Untracked |  0
+|  98|0x0000000710600000, 0x0000000710600000, 0x0000000710800000|  0%| F|  |TAMS 0x0000000710600000| PB 0x0000000710600000| Untracked |  0
+|  99|0x0000000710800000, 0x0000000710a00000, 0x0000000710a00000|100%| S|CS|TAMS 0x0000000710800000| PB 0x0000000710800000| Complete |  0
+| 100|0x0000000710a00000, 0x0000000710c00000, 0x0000000710c00000|100%| S|CS|TAMS 0x0000000710a00000| PB 0x0000000710a00000| Complete |  0
+| 101|0x0000000710c00000, 0x0000000710e00000, 0x0000000710e00000|100%| S|CS|TAMS 0x0000000710c00000| PB 0x0000000710c00000| Complete |  0
+| 102|0x0000000710e00000, 0x0000000710e00000, 0x0000000711000000|  0%| F|  |TAMS 0x0000000710e00000| PB 0x0000000710e00000| Untracked |  0
+| 103|0x0000000711000000, 0x0000000711000000, 0x0000000711200000|  0%| F|  |TAMS 0x0000000711000000| PB 0x0000000711000000| Untracked |  0
+| 104|0x0000000711200000, 0x0000000711200000, 0x0000000711400000|  0%| F|  |TAMS 0x0000000711200000| PB 0x0000000711200000| Untracked |  0
+| 105|0x0000000711400000, 0x0000000711400000, 0x0000000711600000|  0%| F|  |TAMS 0x0000000711400000| PB 0x0000000711400000| Untracked |  0
+| 106|0x0000000711600000, 0x0000000711600000, 0x0000000711800000|  0%| F|  |TAMS 0x0000000711600000| PB 0x0000000711600000| Untracked |  0
+| 107|0x0000000711800000, 0x0000000711800000, 0x0000000711a00000|  0%| F|  |TAMS 0x0000000711800000| PB 0x0000000711800000| Untracked |  0
+| 108|0x0000000711a00000, 0x0000000711a00000, 0x0000000711c00000|  0%| F|  |TAMS 0x0000000711a00000| PB 0x0000000711a00000| Untracked |  0
+| 109|0x0000000711c00000, 0x0000000711c00000, 0x0000000711e00000|  0%| F|  |TAMS 0x0000000711c00000| PB 0x0000000711c00000| Untracked |  0
+| 110|0x0000000711e00000, 0x0000000711e00000, 0x0000000712000000|  0%| F|  |TAMS 0x0000000711e00000| PB 0x0000000711e00000| Untracked |  0
+| 111|0x0000000712000000, 0x0000000712000000, 0x0000000712200000|  0%| F|  |TAMS 0x0000000712000000| PB 0x0000000712000000| Untracked |  0
+| 112|0x0000000712200000, 0x0000000712200000, 0x0000000712400000|  0%| F|  |TAMS 0x0000000712200000| PB 0x0000000712200000| Untracked |  0
+| 113|0x0000000712400000, 0x0000000712400000, 0x0000000712600000|  0%| F|  |TAMS 0x0000000712400000| PB 0x0000000712400000| Untracked |  0
+| 114|0x0000000712600000, 0x0000000712600000, 0x0000000712800000|  0%| F|  |TAMS 0x0000000712600000| PB 0x0000000712600000| Untracked |  0
+| 115|0x0000000712800000, 0x0000000712800000, 0x0000000712a00000|  0%| F|  |TAMS 0x0000000712800000| PB 0x0000000712800000| Untracked |  0
+| 116|0x0000000712a00000, 0x0000000712a00000, 0x0000000712c00000|  0%| F|  |TAMS 0x0000000712a00000| PB 0x0000000712a00000| Untracked |  0
+| 117|0x0000000712c00000, 0x0000000712c00000, 0x0000000712e00000|  0%| F|  |TAMS 0x0000000712c00000| PB 0x0000000712c00000| Untracked |  0
+| 118|0x0000000712e00000, 0x0000000712e00000, 0x0000000713000000|  0%| F|  |TAMS 0x0000000712e00000| PB 0x0000000712e00000| Untracked |  0
+| 119|0x0000000713000000, 0x0000000713000000, 0x0000000713200000|  0%| F|  |TAMS 0x0000000713000000| PB 0x0000000713000000| Untracked |  0
+| 120|0x0000000713200000, 0x0000000713200000, 0x0000000713400000|  0%| F|  |TAMS 0x0000000713200000| PB 0x0000000713200000| Untracked |  0
+| 121|0x0000000713400000, 0x0000000713400000, 0x0000000713600000|  0%| F|  |TAMS 0x0000000713400000| PB 0x0000000713400000| Untracked |  0
+| 122|0x0000000713600000, 0x0000000713600000, 0x0000000713800000|  0%| F|  |TAMS 0x0000000713600000| PB 0x0000000713600000| Untracked |  0
+| 123|0x0000000713800000, 0x0000000713a00000, 0x0000000713a00000|100%| E|  |TAMS 0x0000000713800000| PB 0x0000000713800000| Complete |  0
+| 124|0x0000000713a00000, 0x0000000713c00000, 0x0000000713c00000|100%| E|CS|TAMS 0x0000000713a00000| PB 0x0000000713a00000| Complete |  0
+| 125|0x0000000713c00000, 0x0000000713e00000, 0x0000000713e00000|100%| E|CS|TAMS 0x0000000713c00000| PB 0x0000000713c00000| Complete |  0
+|2014|0x00000007ffe00000, 0x00000007fff256a0, 0x0000000800000000| 57%| O|  |TAMS 0x00000007ffe00000| PB 0x00000007ffe00000| Untracked |  0
+
+Card table byte_map: [0x0000027f7b960000,0x0000027f7c140000] _byte_map_base: 0x0000027f7813f000
+
+Marking Bits: (CMBitMap*) 0x0000027f63639530
+ Bits: [0x0000027f00000000, 0x0000027f03ef8000)
+
+Polling page: 0x0000027f61590000
+
+Metaspace:
+Metaspace        used 9157K, committed 9472K, reserved 1114112K
+ class space     used 970K, committed 1088K, reserved 1048576K
+
+Usage:
+  Non-class:      8.00 MB used.
+      Class:    970.34 KB used.
+       Both:      8.94 MB used.
+
+Virtual space:
+  Non-class space:       64.00 MB reserved,       8.19 MB ( 13%) committed,  1 nodes.
+      Class space:        1.00 GB reserved,       1.06 MB ( <1%) committed,  1 nodes.
+             Both:        1.06 GB reserved,       9.25 MB ( <1%) committed. 
+
+Chunk freelists:
+   Non-Class:  7.00 MB
+       Class:  14.81 MB
+        Both:  21.81 MB
+
+MaxMetaspaceSize: unlimited
+CompressedClassSpaceSize: 1.00 GB
+Initial GC threshold: 21.00 MB
+Current GC threshold: 21.00 MB
+CDS: on
+ - commit_granule_bytes: 65536.
+ - commit_granule_words: 8192.
+ - virtual_space_node_default_size: 8388608.
+ - enlarge_chunks_in_place: 1.
+UseCompressedClassPointers 1, UseCompactObjectHeaders 0
+Narrow klass pointer bits 32, Max shift 3
+Narrow klass base: 0x0000000008000000, Narrow klass shift: 0
+Encoding Range: [0x0000000008000000 - 0x0000000108000000), (4294967296 bytes)
+Klass Range:    [0x0000000008010000 - 0x0000000049000000), (1090453504 bytes)
+Klass ID Range:  [65536 - 1090519033) (1090453497)
+Protection zone: [0x0000000008000000 - 0x0000000008010000), (65536 bytes)
+
+
+Internal statistics:
+
+num_allocs_failed_limit: 0.
+num_arena_births: 194.
+num_arena_deaths: 0.
+num_vsnodes_births: 2.
+num_vsnodes_deaths: 0.
+num_space_committed: 148.
+num_space_uncommitted: 0.
+num_chunks_returned_to_freelist: 0.
+num_chunks_taken_from_freelist: 455.
+num_chunk_merges: 0.
+num_chunk_splits: 279.
+num_chunks_enlarged: 196.
+num_inconsistent_stats: 0.
+
+CodeHeap 'non-profiled nmethods': size=120064Kb used=704Kb max_used=704Kb free=119359Kb
+ bounds [0x0000027f73910000, 0x0000027f73b80000, 0x0000027f7ae50000]
+CodeHeap 'profiled nmethods': size=120000Kb used=3981Kb max_used=3981Kb free=116018Kb
+ bounds [0x0000027f6be50000, 0x0000027f6c240000, 0x0000027f73380000]
+CodeHeap 'non-nmethods': size=5696Kb used=1456Kb max_used=1552Kb free=4239Kb
+ bounds [0x0000027f73380000, 0x0000027f735f0000, 0x0000027f73910000]
+CodeCache: size=245760Kb, used=6141Kb, max_used=6237Kb, free=239616Kb
+ total_blobs=2992, nmethods=2527, adapters=367, full_count=0
+Compilation: enabled, stopped_count=0, restarted_count=0
+
+Compilation events (20 events):
+Event: 1.942 Thread 0x0000027f7c334ac0 2528       3       java.lang.Character::isLetterOrDigit (5 bytes)
+Event: 1.942 Thread 0x0000027f7c334ac0 nmethod 2528 0x0000027f6c230d08 code [0x0000027f6c230e00, 0x0000027f6c231108]
+Event: 1.942 Thread 0x0000027f7c334ac0 2529       3       java.lang.Character::isLetterOrDigit (19 bytes)
+Event: 1.942 Thread 0x0000027f7c334ac0 nmethod 2529 0x0000027f6c231188 code [0x0000027f6c231280, 0x0000027f6c231528]
+Event: 1.942 Thread 0x0000027f7c334ac0 2516       3       java.lang.ProcessEnvironment$CheckedEntrySet$1::hasNext (10 bytes)
+Event: 1.942 Thread 0x0000027f7c334ac0 nmethod 2516 0x0000027f6c231588 code [0x0000027f6c231680, 0x0000027f6c231858]
+Event: 1.942 Thread 0x0000027f7c334ac0 2517       3       java.lang.ProcessEnvironment$CheckedEntrySet$1::next (5 bytes)
+Event: 1.942 Thread 0x0000027f7c334ac0 nmethod 2517 0x0000027f6c231888 code [0x0000027f6c231980, 0x0000027f6c231e30]
+Event: 1.942 Thread 0x0000027f7c334ac0 2518       3       java.lang.ProcessEnvironment$CheckedEntrySet$1::next (20 bytes)
+Event: 1.943 Thread 0x0000027f7c334ac0 nmethod 2518 0x0000027f6c231e88 code [0x0000027f6c231f80, 0x0000027f6c2323c0]
+Event: 1.943 Thread 0x0000027f7c334ac0 2519       3       java.lang.ProcessEnvironment$CheckedEntry::<init> (10 bytes)
+Event: 1.943 Thread 0x0000027f7c334ac0 nmethod 2519 0x0000027f6c232408 code [0x0000027f6c232500, 0x0000027f6c2326c0]
+Event: 1.943 Thread 0x0000027f7c334ac0 2524       3       java.lang.ProcessEnvironment$CheckedEntry::getValue (5 bytes)
+Event: 1.943 Thread 0x0000027f7c334ac0 nmethod 2524 0x0000027f6c232708 code [0x0000027f6c232800, 0x0000027f6c232b10]
+Event: 1.943 Thread 0x0000027f7c334ac0 2525       3       java.lang.ProcessEnvironment$CheckedEntry::getValue (13 bytes)
+Event: 1.943 Thread 0x0000027f7c334ac0 nmethod 2525 0x0000027f6c232b88 code [0x0000027f6c232c80, 0x0000027f6c232f20]
+Event: 1.943 Thread 0x0000027f7c334ac0 2512       3       java.lang.Character::toUpperCase (6 bytes)
+Event: 1.943 Thread 0x0000027f7c334ac0 nmethod 2512 0x0000027f6c232f88 code [0x0000027f6c233080, 0x0000027f6c2332d8]
+Event: 1.943 Thread 0x0000027f7c334ac0 2513       3       java.lang.Character::toUpperCase (9 bytes)
+Event: 1.943 Thread 0x0000027f7c334ac0 nmethod 2513 0x0000027f6c233308 code [0x0000027f6c233400, 0x0000027f6c2335f0]
+
+GC Heap Usage History (2 events):
+Event: 1.640 {heap Before GC invocations=0 (full 0):
+ garbage-first heap   total reserved 4126720K, committed 260096K, used 48277K [0x0000000704200000, 0x0000000800000000)
+  region size 2048K, 24 young (49152K), 0 survivors (0K)
+}
+Event: 1.646 {heap After GC invocations=1 (full 0):
+ garbage-first heap   total reserved 4126720K, committed 260096K, used 9963K [0x0000000704200000, 0x0000000800000000)
+  region size 2048K, 3 young (6144K), 3 survivors (6144K)
+}
+
+Metaspace Usage History (2 events):
+Event: 1.640 {metaspace Before GC invocations=0 (full 0):
+ Metaspace       used 8032K, committed 8320K, reserved 1114112K
+  class space    used 832K, committed 960K, reserved 1048576K
+}
+Event: 1.646 {metaspace After GC invocations=1 (full 0):
+ Metaspace       used 8032K, committed 8320K, reserved 1114112K
+  class space    used 832K, committed 960K, reserved 1048576K
+}
+
+Dll operation events (7 events):
+Event: 0.016 Loaded shared library C:\Program Files\Java\jdk-25\bin\java.dll
+Event: 0.070 Loaded shared library C:\Program Files\Java\jdk-25\bin\net.dll
+Event: 0.073 Loaded shared library C:\Program Files\Java\jdk-25\bin\nio.dll
+Event: 0.076 Loaded shared library C:\Program Files\Java\jdk-25\bin\zip.dll
+Event: 0.185 Loaded shared library C:\Program Files\Java\jdk-25\bin\management.dll
+Event: 0.192 Loaded shared library C:\Program Files\Java\jdk-25\bin\management_ext.dll
+Event: 0.236 Loaded shared library C:\Program Files\Java\jdk-25\bin\jimage.dll
+
+Deoptimization events (20 events):
+Event: 1.651 Thread 0x0000027f61264330 DEOPT PACKING pc=0x0000027f739a7f58 sp=0x000000811cafd590
+Event: 1.651 Thread 0x0000027f61264330 DEOPT UNPACKING pc=0x0000027f734b0d02 sp=0x000000811cafd340 mode 2
+Event: 1.656 Thread 0x0000027f61264330 Uncommon trap: trap_request=0xffffff45 fr.pc=0x0000027f73972680 relative=0x0000000000000280
+Event: 1.656 Thread 0x0000027f61264330 Uncommon trap: reason=unstable_if action=reinterpret pc=0x0000027f73972680 method=java.util.concurrent.ConcurrentHashMap.get(Ljava/lang/Object;)Ljava/lang/Object; @ 86 c2
+Event: 1.656 Thread 0x0000027f61264330 DEOPT PACKING pc=0x0000027f73972680 sp=0x000000811cafd390
+Event: 1.656 Thread 0x0000027f61264330 DEOPT UNPACKING pc=0x0000027f734b0d02 sp=0x000000811cafd308 mode 2
+Event: 1.707 Thread 0x0000027f61264330 DEOPT PACKING pc=0x0000027f6bf2b580 sp=0x000000811cafae50
+Event: 1.707 Thread 0x0000027f61264330 DEOPT UNPACKING pc=0x0000027f733d12a2 sp=0x000000811cafa2e0 mode 0
+Event: 1.903 Thread 0x0000027f61264330 Uncommon trap: trap_request=0xffffff45 fr.pc=0x0000027f739b1cc0 relative=0x0000000000002940
+Event: 1.903 Thread 0x0000027f61264330 Uncommon trap: reason=unstable_if action=reinterpret pc=0x0000027f739b1cc0 method=jdk.internal.classfile.impl.StackMapGenerator.processBlock(Ljdk/internal/classfile/impl/RawBytecodeHelper;)Z @ 56 c2
+Event: 1.903 Thread 0x0000027f61264330 DEOPT PACKING pc=0x0000027f739b1cc0 sp=0x000000811caf9700
+Event: 1.903 Thread 0x0000027f61264330 DEOPT UNPACKING pc=0x0000027f734b0d02 sp=0x000000811caf9678 mode 2
+Event: 1.928 Thread 0x0000027f61264330 Uncommon trap: trap_request=0xffffff45 fr.pc=0x0000027f739b476c relative=0x00000000000000ec
+Event: 1.928 Thread 0x0000027f61264330 Uncommon trap: reason=unstable_if action=reinterpret pc=0x0000027f739b476c method=jdk.internal.classfile.impl.Util.isDoubleSlot(Ljava/lang/constant/ClassDesc;)Z @ 11 c2
+Event: 1.928 Thread 0x0000027f61264330 DEOPT PACKING pc=0x0000027f739b476c sp=0x000000811caf9010
+Event: 1.928 Thread 0x0000027f61264330 DEOPT UNPACKING pc=0x0000027f734b0d02 sp=0x000000811caf8f40 mode 2
+Event: 1.935 Thread 0x0000027f61264330 Uncommon trap: trap_request=0xffffff45 fr.pc=0x0000027f7395c680 relative=0x0000000000000380
+Event: 1.935 Thread 0x0000027f61264330 Uncommon trap: reason=unstable_if action=reinterpret pc=0x0000027f7395c680 method=java.io.ByteArrayInputStream.read([BII)I @ 35 c2
+Event: 1.935 Thread 0x0000027f61264330 DEOPT PACKING pc=0x0000027f7395c680 sp=0x000000811cafa4f0
+Event: 1.935 Thread 0x0000027f61264330 DEOPT UNPACKING pc=0x0000027f734b0d02 sp=0x000000811cafa4b0 mode 2
+
+Classes loaded (20 events):
+Event: 1.952 Loading class java/lang/Process$PipeInputStream
+Event: 1.952 Loading class java/lang/Process$PipeInputStream done
+Event: 1.952 Loading class jdk/internal/event/ProcessStartEvent
+Event: 1.952 Loading class jdk/internal/event/ProcessStartEvent done
+Event: 1.952 Loading class jdk/internal/logger/LazyLoggers
+Event: 1.952 Loading class jdk/internal/logger/LazyLoggers done
+Event: 1.952 Loading class jdk/internal/logger/LazyLoggers$1
+Event: 1.952 Loading class jdk/internal/logger/LazyLoggers$1 done
+Event: 1.952 Loading class jdk/internal/logger/LazyLoggers$LazyLoggerFactories
+Event: 1.952 Loading class jdk/internal/logger/LazyLoggers$LazyLoggerFactories done
+Event: 1.953 Loading class jdk/internal/logger/LoggerFinderLoader
+Event: 1.953 Loading class jdk/internal/logger/LoggerFinderLoader done
+Event: 1.954 Loading class jdk/internal/logger/LoggerFinderLoader$TemporaryLoggerFinder
+Event: 1.954 Loading class jdk/internal/logger/LoggerFinderLoader$TemporaryLoggerFinder done
+Event: 1.954 Loading class sun/util/logging/internal/LoggingProviderImpl$JULWrapper
+Event: 1.954 Loading class sun/util/logging/PlatformLogger$ConfigurableBridge$LoggerConfiguration
+Event: 1.954 Loading class sun/util/logging/PlatformLogger$ConfigurableBridge$LoggerConfiguration done
+Event: 1.954 Loading class sun/util/logging/internal/LoggingProviderImpl$JULWrapper done
+Event: 1.955 Loading class java/lang/System$Logger$Level
+Event: 1.955 Loading class java/lang/System$Logger$Level done
+
+Classes unloaded (0 events):
+No events
+
+Classes redefined (0 events):
+No events
+
+Internal exceptions (20 events):
+Event: 1.464 Thread 0x0000027f61264330 Exception <a 'java/lang/NoSuchMethodError'{0x0000000711764ac8}: 'void java.lang.invoke.DirectMethodHandle$Holder.invokeInterface(java.lang.Object, java.lang.Object)'> (0x0000000711764ac8) 
+thrown [s\open\src\hotspot\share\interpreter\linkResolver.cpp, line 804]
+Event: 1.465 Thread 0x0000027f61264330 Exception <a 'java/lang/IncompatibleClassChangeError'{0x000000071176ca30}: Found class java.lang.Object, but interface was expected> (0x000000071176ca30) 
+thrown [s\open\src\hotspot\share\interpreter\linkResolver.cpp, line 871]
+Event: 1.521 Thread 0x0000027f61264330 Exception <a 'java/lang/NoSuchMethodError'{0x00000007112a27e8}: 'void java.lang.invoke.DirectMethodHandle$Holder.invokeInterface(java.lang.Object, java.lang.Object, java.lang.Object, java.lang.Object)'> (0x00000007112a27e8) 
+thrown [s\open\src\hotspot\share\interpreter\linkResolver.cpp, line 804]
+Event: 1.521 Thread 0x0000027f61264330 Exception <a 'java/lang/IncompatibleClassChangeError'{0x00000007112aa888}: Found class java.lang.Object, but interface was expected> (0x00000007112aa888) 
+thrown [s\open\src\hotspot\share\interpreter\linkResolver.cpp, line 871]
+Event: 1.544 Thread 0x0000027f61264330 Exception <a 'java/lang/NoSuchMethodError'{0x0000000711377550}: 'int java.lang.invoke.DirectMethodHandle$Holder.invokeStatic(java.lang.Object, java.lang.Object, java.lang.Object, java.lang.Object, java.lang.Object)'> (0x0000000711377550) 
+thrown [s\open\src\hotspot\share\interpreter\linkResolver.cpp, line 804]
+Event: 1.591 Thread 0x0000027f61264330 Exception <a 'java/lang/NoSuchMethodError'{0x00000007111799a8}: 'java.lang.Object java.lang.invoke.DirectMethodHandle$Holder.invokeStaticInit(java.lang.Object, int)'> (0x00000007111799a8) 
+thrown [s\open\src\hotspot\share\interpreter\linkResolver.cpp, line 804]
+Event: 1.597 Thread 0x0000027f61264330 Exception <a 'java/lang/NoSuchMethodError'{0x00000007111d0c80}: 'java.lang.Object java.lang.invoke.Invokers$Holder.linkToTargetMethod(java.lang.Object, int, java.lang.Object, java.lang.Object)'> (0x00000007111d0c80) 
+thrown [s\open\src\hotspot\share\interpreter\linkResolver.cpp, line 804]
+Event: 1.598 Thread 0x0000027f61264330 Exception <a 'java/lang/NoSuchMethodError'{0x00000007111e2848}: 'java.lang.Object java.lang.invoke.DirectMethodHandle$Holder.invokeSpecial(java.lang.Object, java.lang.Object, int, java.lang.Object, int)'> (0x00000007111e2848) 
+thrown [s\open\src\hotspot\share\interpreter\linkResolver.cpp, line 804]
+Event: 1.599 Thread 0x0000027f61264330 Exception <a 'java/lang/NoSuchMethodError'{0x00000007111f6360}: 'java.lang.Object java.lang.invoke.DelegatingMethodHandle$Holder.reinvoke_L(java.lang.Object, java.lang.Object, int, java.lang.Object, int)'> (0x00000007111f6360) 
+thrown [s\open\src\hotspot\share\interpreter\linkResolver.cpp, line 804]
+Event: 1.673 Thread 0x0000027f61264330 Exception <a 'java/lang/NoSuchMethodError'{0x0000000713d3c478}: 'java.lang.Object java.lang.invoke.DirectMethodHandle$Holder.invokeInterface(java.lang.Object, java.lang.Object, java.lang.Object, java.lang.Object, java.lang.Object)'> (0x0000000713d3c478) 
+thrown [s\open\src\hotspot\share\interpreter\linkResolver.cpp, line 804]
+Event: 1.674 Thread 0x0000027f61264330 Exception <a 'java/lang/IncompatibleClassChangeError'{0x0000000713d448f0}: Found class java.lang.Object, but interface was expected> (0x0000000713d448f0) 
+thrown [s\open\src\hotspot\share\interpreter\linkResolver.cpp, line 871]
+Event: 1.683 Thread 0x0000027f61264330 Exception <a 'java/lang/NoSuchMethodError'{0x0000000713da7580}: 'java.lang.Object java.lang.invoke.DirectMethodHandle$Holder.invokeInterface(java.lang.Object, java.lang.Object, java.lang.Object)'> (0x0000000713da7580) 
+thrown [s\open\src\hotspot\share\interpreter\linkResolver.cpp, line 804]
+Event: 1.691 Thread 0x0000027f61264330 Exception <a 'java/lang/NoSuchMethodError'{0x0000000713a6da80}: 'java.lang.Object java.lang.invoke.DirectMethodHandle$Holder.newInvokeSpecial(java.lang.Object, java.lang.Object, int)'> (0x0000000713a6da80) 
+thrown [s\open\src\hotspot\share\interpreter\linkResolver.cpp, line 804]
+Event: 1.897 Thread 0x0000027f61264330 Exception <a 'java/lang/NoSuchMethodError'{0x000000071387def0}: 'java.lang.Object java.lang.invoke.Invokers$Holder.invokeExact_MT(java.lang.Object, java.lang.Object, java.lang.Object, java.lang.Object, java.lang.Object)'> (0x000000071387def0) 
+thrown [s\open\src\hotspot\share\interpreter\linkResolver.cpp, line 804]
+Event: 1.898 Thread 0x0000027f61264330 Exception <a 'java/lang/NoSuchMethodError'{0x0000000713887188}: 'java.lang.Object java.lang.invoke.DirectMethodHandle$Holder.invokeStatic(java.lang.Object, java.lang.Object, int, java.lang.Object)'> (0x0000000713887188) 
+thrown [s\open\src\hotspot\share\interpreter\linkResolver.cpp, line 804]
+Event: 1.900 Thread 0x0000027f61264330 Exception <a 'java/lang/NoSuchMethodError'{0x00000007138a6bd8}: method resolution failed> (0x00000007138a6bd8) 
+thrown [s\open\src\hotspot\share\prims\methodHandles.cpp, line 1133]
+Event: 1.903 Thread 0x0000027f61264330 Exception <a 'java/lang/NoSuchMethodError'{0x00000007138c4dc0}: 'void java.lang.invoke.DelegatingMethodHandle$Holder.delegate(java.lang.Object, java.lang.Object, int, java.lang.Object)'> (0x00000007138c4dc0) 
+thrown [s\open\src\hotspot\share\interpreter\linkResolver.cpp, line 804]
+Event: 1.925 Thread 0x0000027f61264330 Exception <a 'java/lang/NoSuchMethodError'{0x0000000713968f18}: 'long java.lang.invoke.DirectMethodHandle$Holder.invokeInterface(java.lang.Object, java.lang.Object)'> (0x0000000713968f18) 
+thrown [s\open\src\hotspot\share\interpreter\linkResolver.cpp, line 804]
+Event: 1.926 Thread 0x0000027f61264330 Exception <a 'java/lang/NoSuchMethodError'{0x0000000713971928}: 'long java.lang.invoke.DelegatingMethodHandle$Holder.reinvoke_L(java.lang.Object, java.lang.Object)'> (0x0000000713971928) 
+thrown [s\open\src\hotspot\share\interpreter\linkResolver.cpp, line 804]
+Event: 1.950 Thread 0x0000027f61264330 Exception <a 'java/lang/NoSuchMethodError'{0x00000007139b0e30}: 'void java.lang.invoke.DirectMethodHandle$Holder.invokeStatic(java.lang.Object, long)'> (0x00000007139b0e30) 
+thrown [s\open\src\hotspot\share\interpreter\linkResolver.cpp, line 804]
+
+VM Operations (20 events):
+Event: 0.365 Executing non-safepoint VM operation: HandshakeAllThreads (Deoptimize)
+Event: 0.365 Executing non-safepoint VM operation: HandshakeAllThreads (Deoptimize) done
+Event: 0.657 Executing non-safepoint VM operation: HandshakeAllThreads (Deoptimize)
+Event: 0.657 Executing non-safepoint VM operation: HandshakeAllThreads (Deoptimize) done
+Event: 0.828 Executing non-safepoint VM operation: HandshakeAllThreads (Deoptimize)
+Event: 0.828 Executing non-safepoint VM operation: HandshakeAllThreads (Deoptimize) done
+Event: 1.119 Executing non-safepoint VM operation: HandshakeAllThreads (Deoptimize)
+Event: 1.119 Executing non-safepoint VM operation: HandshakeAllThreads (Deoptimize) done
+Event: 1.225 Executing non-safepoint VM operation: HandshakeAllThreads (Deoptimize)
+Event: 1.225 Executing non-safepoint VM operation: HandshakeAllThreads (Deoptimize) done
+Event: 1.225 Executing non-safepoint VM operation: HandshakeAllThreads (Deoptimize)
+Event: 1.225 Executing non-safepoint VM operation: HandshakeAllThreads (Deoptimize) done
+Event: 1.640 Executing safepoint VM operation: G1CollectForAllocation (G1 Evacuation Pause)
+Event: 1.646 Executing safepoint VM operation: G1CollectForAllocation (G1 Evacuation Pause) done
+Event: 1.680 Executing non-safepoint VM operation: HandshakeAllThreads (Deoptimize)
+Event: 1.680 Executing non-safepoint VM operation: HandshakeAllThreads (Deoptimize) done
+Event: 1.866 Executing non-safepoint VM operation: HandshakeAllThreads (Deoptimize)
+Event: 1.866 Executing non-safepoint VM operation: HandshakeAllThreads (Deoptimize) done
+Event: 1.938 Executing non-safepoint VM operation: HandshakeAllThreads (Deoptimize)
+Event: 1.938 Executing non-safepoint VM operation: HandshakeAllThreads (Deoptimize) done
+
+Memory protections (0 events):
+No events
+
+Nmethod flushes (0 events):
+No events
+
+Events (16 events):
+Event: 0.038 Thread 0x0000027f61264330 Thread added: 0x0000027f61264330
+Event: 0.056 Thread 0x0000027f61264330 Thread added: 0x0000027f7c2f19d0
+Event: 0.057 Thread 0x0000027f61264330 Thread added: 0x0000027f7c2f2430
+Event: 0.057 Thread 0x0000027f61264330 Thread added: 0x0000027f7c2f4e30
+Event: 0.057 Thread 0x0000027f61264330 Thread added: 0x0000027f7c2f6fd0
+Event: 0.057 Thread 0x0000027f61264330 Thread added: 0x0000027f7c303290
+Event: 0.058 Thread 0x0000027f61264330 Thread added: 0x0000027f7c323f90
+Event: 0.058 Thread 0x0000027f61264330 Thread added: 0x0000027f7c329c70
+Event: 0.058 Thread 0x0000027f61264330 Thread added: 0x0000027f7c334ac0
+Event: 0.063 Thread 0x0000027f61264330 Thread added: 0x0000027f080b7ea0
+Event: 0.067 Thread 0x0000027f61264330 Thread added: 0x0000027f080cc650
+Event: 0.111 Thread 0x0000027f7c334ac0 Thread added: 0x0000027f7c336b00
+Event: 0.380 Thread 0x0000027f61264330 Thread added: 0x0000027f088a3ea0
+Event: 0.395 Thread 0x0000027f61264330 Thread added: 0x0000027f08749a80
+Event: 0.935 Thread 0x0000027f7c334ac0 Thread added: 0x0000027f7c3342b0
+Event: 1.861 Thread 0x0000027f7c3342b0 Thread exited: 0x0000027f7c3342b0
+
+
+Dynamic libraries:
+0x00007ff64fbc0000 - 0x00007ff64fbd0000 	C:\Program Files\Java\jdk-25\bin\java.exe
+0x00007ff974470000 - 0x00007ff9746dc000 	C:\WINDOWS\SYSTEM32\ntdll.dll
+0x00007ff972e40000 - 0x00007ff972f0b000 	C:\WINDOWS\System32\KERNEL32.DLL
+0x00007ff971830000 - 0x00007ff971c39000 	C:\WINDOWS\System32\KERNELBASE.dll
+0x00007ff9716a0000 - 0x00007ff9717ec000 	C:\WINDOWS\System32\ucrtbase.dll
+0x00007ff95e460000 - 0x00007ff95e477000 	C:\Program Files\Java\jdk-25\bin\jli.dll
+0x00007ff95e430000 - 0x00007ff95e44e000 	C:\Program Files\Java\jdk-25\bin\VCRUNTIME140.dll
+0x00007ff972230000 - 0x00007ff97240e000 	C:\WINDOWS\System32\USER32.dll
+0x00007ff971800000 - 0x00007ff971827000 	C:\WINDOWS\System32\win32u.dll
+0x00007ff972de0000 - 0x00007ff972e0b000 	C:\WINDOWS\System32\GDI32.dll
+0x00007ff955610000 - 0x00007ff9558a1000 	C:\WINDOWS\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.26100.9818_none_3e071914e3359bdd\COMCTL32.dll
+0x00007ff973900000 - 0x00007ff9739a9000 	C:\WINDOWS\System32\msvcrt.dll
+0x00007ff971db0000 - 0x00007ff971ed9000 	C:\WINDOWS\System32\gdi32full.dll
+0x00007ff971d00000 - 0x00007ff971da3000 	C:\WINDOWS\System32\msvcp_win.dll
+0x00007ff972f60000 - 0x00007ff972f91000 	C:\WINDOWS\System32\IMM32.DLL
+0x00007ff9601d0000 - 0x00007ff9601dc000 	C:\Program Files\Java\jdk-25\bin\vcruntime140_1.dll
+0x00007ff921cb0000 - 0x00007ff921d3d000 	C:\Program Files\Java\jdk-25\bin\msvcp140.dll
+0x00007ff895ea0000 - 0x00007ff896cff000 	C:\Program Files\Java\jdk-25\bin\server\jvm.dll
+0x00007ff9739b0000 - 0x00007ff973a6c000 	C:\WINDOWS\System32\ADVAPI32.dll
+0x00007ff972cb0000 - 0x00007ff972d58000 	C:\WINDOWS\System32\sechost.dll
+0x00007ff9737e0000 - 0x00007ff9738f8000 	C:\WINDOWS\System32\RPCRT4.dll
+0x00007ff9731c0000 - 0x00007ff973240000 	C:\WINDOWS\System32\WS2_32.dll
+0x00007ff971460000 - 0x00007ff9714be000 	C:\WINDOWS\SYSTEM32\POWRPROF.dll
+0x00007ff965f00000 - 0x00007ff965f36000 	C:\WINDOWS\SYSTEM32\WINMM.dll
+0x00007ff965a90000 - 0x00007ff965a9b000 	C:\WINDOWS\SYSTEM32\VERSION.dll
+0x00007ff971440000 - 0x00007ff971455000 	C:\WINDOWS\SYSTEM32\UMPDC.dll
+0x00007ff970270000 - 0x00007ff97028b000 	C:\WINDOWS\SYSTEM32\kernel.appcore.dll
+0x00007ff95fc70000 - 0x00007ff95fc7a000 	C:\Program Files\Java\jdk-25\bin\jimage.dll
+0x00007ff96e510000 - 0x00007ff96e75c000 	C:\WINDOWS\SYSTEM32\DBGHELP.DLL
+0x00007ff973250000 - 0x00007ff9735f5000 	C:\WINDOWS\System32\combase.dll
+0x00007ff9726b0000 - 0x00007ff97278a000 	C:\WINDOWS\System32\OLEAUT32.dll
+0x00007ff94a440000 - 0x00007ff94a47b000 	C:\WINDOWS\SYSTEM32\dbgcore.DLL
+0x00007ff972070000 - 0x00007ff97211c000 	C:\WINDOWS\System32\bcryptPrimitives.dll
+0x00007ff95a5b0000 - 0x00007ff95a5cf000 	C:\Program Files\Java\jdk-25\bin\java.dll
+0x00007ff972420000 - 0x00007ff9725b9000 	C:\WINDOWS\System32\ole32.dll
+0x00007ff973c60000 - 0x00007ff974410000 	C:\WINDOWS\System32\SHELL32.dll
+0x00007ff96f000000 - 0x00007ff96f8c0000 	C:\WINDOWS\SYSTEM32\windows.storage.dll
+0x00007ff972130000 - 0x00007ff972228000 	C:\WINDOWS\System32\SHCORE.dll
+0x00007ff973bf0000 - 0x00007ff973c58000 	C:\WINDOWS\System32\shlwapi.dll
+0x00007ff971520000 - 0x00007ff971549000 	C:\WINDOWS\SYSTEM32\profapi.dll
+0x00007ff95a360000 - 0x00007ff95a372000 	C:\Program Files\Java\jdk-25\bin\net.dll
+0x00007ff970810000 - 0x00007ff97087b000 	C:\WINDOWS\system32\mswsock.dll
+0x00007ff95a340000 - 0x00007ff95a356000 	C:\Program Files\Java\jdk-25\bin\nio.dll
+0x00007ff958950000 - 0x00007ff958967000 	C:\Program Files\Java\jdk-25\bin\zip.dll
+0x00007ff95a3d0000 - 0x00007ff95a3da000 	C:\Program Files\Java\jdk-25\bin\management.dll
+0x00007ff959ca0000 - 0x00007ff959cac000 	C:\Program Files\Java\jdk-25\bin\management_ext.dll
+0x00007ff9731b0000 - 0x00007ff9731b8000 	C:\WINDOWS\System32\PSAPI.DLL
+
+JVMTI agents: none
+
+dbghelp: loaded successfully - version: 4.0.5 - missing functions: none
+symbol engine: initialized successfully - sym options: 0x614 - pdb path: .;C:\Program Files\Java\jdk-25\bin;C:\WINDOWS\SYSTEM32;C:\WINDOWS\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.26100.9818_none_3e071914e3359bdd;C:\Program Files\Java\jdk-25\bin\server
+
+VM Arguments:
+java_command: C:\Users\vijim\AppData\Local\Temp\surefire14852365389006917256\surefirebooter-20261209205737873_3.jar C:\Users\vijim\AppData\Local\Temp\surefire14852365389006917256 2026-12-09T20-57-37_651-jvmRun1 surefire-20261209205737873_1tmp surefire_0-20261209205737873_2tmp
+java_class_path (initial): C:\Users\vijim\AppData\Local\Temp\surefire14852365389006917256\surefirebooter-20261209205737873_3.jar
+Launcher Type: SUN_STANDARD
+
+[Global flags]
+     intx CICompilerCount                          = 4                                         {product} {ergonomic}
+     uint ConcGCThreads                            = 2                                         {product} {ergonomic}
+     uint G1ConcRefinementThreads                  = 8                                         {product} {ergonomic}
+   size_t G1HeapRegionSize                         = 2097152                                   {product} {ergonomic}
+   size_t InitialHeapSize                          = 264241152                                 {product} {ergonomic}
+   size_t MarkStackSize                            = 4194304                                   {product} {ergonomic}
+   size_t MarkStackSizeMax                         = 536870912                                 {product} {ergonomic}
+   size_t MaxHeapSize                              = 4225761280                                {product} {ergonomic}
+   size_t MaxNewSize                               = 2535456768                                {product} {ergonomic}
+   size_t MinHeapDeltaBytes                        = 2097152                                   {product} {ergonomic}
+   size_t MinHeapSize                              = 8388608                                   {product} {ergonomic}
+    uintx NonNMethodCodeHeapSize                   = 5832704                                {pd product} {ergonomic}
+    uintx NonProfiledCodeHeapSize                  = 122945536                              {pd product} {ergonomic}
+    uintx ProfiledCodeHeapSize                     = 122880000                              {pd product} {ergonomic}
+    uintx ReservedCodeCacheSize                    = 251658240                              {pd product} {ergonomic}
+     bool SegmentedCodeCache                       = true                                      {product} {ergonomic}
+   size_t SoftMaxHeapSize                          = 4225761280                             {manageable} {ergonomic}
+     bool UseCompressedOops                        = true                           {product lp64_product} {ergonomic}
+     bool UseG1GC                                  = true                                      {product} {ergonomic}
+     bool UseLargePagesIndividualAllocation        = false                                  {pd product} {ergonomic}
+
+Logging:
+Log output configuration:
+ #0: stdout all=warning uptime,level,tags foldmultilines=false
+ #1: stderr all=off uptime,level,tags foldmultilines=false
+
+Release file:
+IMPLEMENTOR="Oracle Corporation" 
+JAVA_RUNTIME_VERSION="25.0.1+8-LTS-27" 
+JAVA_VERSION="25.0.1" 
+JAVA_VERSION_DATE="2025-10-21" 
+LIBC="default" 
+MODULES="java.base java.compiler java.datatransfer java.xml java.prefs java.desktop java.instrument java.logging java.management java.security.sasl java.naming java.rmi java.management.rmi java.net.http java.scripting java.security.jgss java.transaction.xa java.sql java.sql.rowset java.xml.crypto java.se java.smartcardio jdk.accessibility jdk.internal.jvmstat jdk.attach jdk.charsets jdk.internal.opt jdk.zipfs jdk.compiler jdk.crypto.cryptoki jdk.crypto.ec jdk.crypto.mscapi jdk.dynalink jdk.internal.ed jdk.editpad jdk.internal.vm.ci jdk.graal.compiler jdk.graal.compiler.management jdk.hotspot.agent jdk.httpserver jdk.incubator.vector jdk.internal.le jdk.internal.md jdk.jartool jdk.javadoc jdk.jcmd jdk.management jdk.management.agent jdk.jconsole jdk.jdeps jdk.jdwp.agent jdk.jdi jdk.jfr jdk.jlink jdk.jpackage jdk.jshell jdk.jsobject jdk.jstatd jdk.localedata jdk.management.jfr jdk.naming.dns jdk.naming.rmi jdk.net jdk.nio.mapmode jdk.sctp jdk.security.auth jdk.security.jgss jdk.unsupported jdk.unsupported.desktop jdk.xml.dom" 
+OS_ARCH="x86_64" 
+OS_NAME="Windows" 
+SOURCE=".:git:862c85bc42b7 open:git:78770bfaefd2" 
+
+Environment Variables:
+PATH=C:\Program Files\Common Files\Oracle\Java\javapath;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\Git\cmd;C:\Program Files\nodejs\;C:\Users\vijim\.cargo\bin;C:\Users\vijim\AppData\Local\Programs\Python\Python311\Scripts\;C:\Users\vijim\AppData\Local\Programs\Python\Python311\;C:\Users\vijim\AppData\Local\Programs\Python\Launcher\;C:\Users\vijim\.local\bin;C:\Users\vijim\AppData\Local\Microsoft\WindowsApps;C:\Program Files\JetBrains\CLion 2025.2.1\bin;C:\Users\shunnu\AppData\Local\Programs\Microsoft VS Code\bin;c:\MinGW\Bin;C:\Users\vijim\AppData\Roaming\npm;C:\Maven\apache-maven-3.9.11\bin;C:\Users\vijim\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\vijim\AppData\Local\Programs\Microsoft VS Code\bin\copilot-shim;c:\Users\vijim\AppData\Local\Programs\Microsoft VS Code\fd90a6deb0\resources\app\node_modules.asar.unpacked\@vscode\ripgrep-universal\bin\win32-x64;c:\Users\vijim\AppData\Local\Programs\Microsoft VS Code\fd90a6deb0\resources\app\node_modules.asar.unpacked\@microsoft\copilot-sdk-win32-x64\ripgrep\bin\win32-x64
+USERNAME=Shunmathi
+OS=Windows_NT
+PROCESSOR_IDENTIFIER=Intel64 Family 6 Model 140 Stepping 1, GenuineIntel
+TMP=C:\Users\vijim\AppData\Local\Temp
+TEMP=C:\Users\vijim\AppData\Local\Temp
+
+
+
+
+Compilation memory statistics disabled.
+
+Periodic native trim disabled
+
+---------------  S Y S T E M  ---------------
+
+OS:
+ Windows 11 , 64 bit Build 26100 (10.0.26100.9974)
+OS uptime: 18 days 15:54 hours
+Hyper-V role detected
+
+CPU: total 8 (initial active 8) (4 cores per cpu, 2 threads per core) family 6 model 140 stepping 1 microcode 0xbe, cx8, cmov, fxsr, ht, mmx, 3dnowpref, sse, sse2, sse3, ssse3, sse4.1, sse4.2, popcnt, lzcnt, tsc, tscinvbit, avx, avx2, aes, erms, clmul, bmi1, bmi2, adx, avx512f, avx512dq, avx512cd, avx512bw, avx512vl, sha, fma, vzeroupper, avx512_vpopcntdq, avx512_vpclmulqdq, avx512_vaes, avx512_vnni, clflush, clflushopt, clwb, avx512_vbmi2, avx512_vbmi, hv, rdtscp, rdpid, fsrm, gfni, avx512_bitalg, f16c, cet_ibt, cet_ss, avx512_ifma
+Processor Information for the first 8 processors :
+  Max Mhz: 1805, Current Mhz: 1805, Mhz Limit: 1805
+
+Memory: 4k page, system-wide physical 16117M (1162M free)
+TotalPageFile size 22092M (AvailPageFile size 122M)
+current process WorkingSet (physical memory assigned to process): 160M, peak: 160M
+current process commit charge ("private bytes"): 401M, peak: 414M
+
+vm_info: Java HotSpot(TM) 64-Bit Server VM (25.0.1+8-LTS-27) for windows-amd64 JRE (25.0.1+8-LTS-27), built on 2025-09-25T16:41:16Z with unknown MS VC++:1943
+
+END.
